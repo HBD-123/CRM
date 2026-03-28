@@ -1,0 +1,2529 @@
+<!DOCTYPE html>
+
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>PROPEL CRM — Real Estate</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════
+   DESIGN SYSTEM — PROPEL CRM v4
+   Aesthetic: Luxury Real Estate Editorial
+   Dark: Deep slate + Champagne gold
+   Light: Warm ivory + Rich amber gold
+════════════════════════════════════════════ */
+
+/* ── DARK THEME ── */
+[data-theme=“dark”] {
+–bg:      #07080a;
+–bg1:     #0c0e11;
+–bg2:     #111318;
+–bg3:     #171a20;
+–bg4:     #1d2028;
+–bg5:     #242830;
+–surface: #12151b;
+–sur2:    #181c23;
+–border:  rgba(255,255,255,0.055);
+–border2: rgba(255,255,255,0.095);
+–border3: rgba(255,255,255,0.15);
+–txt:     #e8eaf0;
+–txt2:    #8b90a0;
+–txt3:    #4e5468;
+–txt4:    #2e3244;
+–shadow:  0 2px 24px rgba(0,0,0,0.6);
+–shadow2: 0 12px 56px rgba(0,0,0,0.8);
+–invert:  0;
+}
+/* ── LIGHT THEME ── */
+[data-theme=“light”] {
+–bg:      #f7f5f0;
+–bg1:     #f2efe9;
+–bg2:     #ece8e0;
+–bg3:     #e4dfd5;
+–bg4:     #d8d2c6;
+–bg5:     #ccc5b8;
+–surface: #fdfcf9;
+–sur2:    #f7f4ee;
+–border:  rgba(0,0,0,0.07);
+–border2: rgba(0,0,0,0.12);
+–border3: rgba(0,0,0,0.19);
+–txt:     #14161c;
+–txt2:    #4a5068;
+–txt3:    #8890a8;
+–txt4:    #bcc0d0;
+–shadow:  0 2px 20px rgba(0,0,0,0.09);
+–shadow2: 0 12px 48px rgba(0,0,0,0.15);
+–invert:  1;
+}
+
+/* ── SHARED ACCENT PALETTE ── */
+:root {
+–gold:    #c9a55a;
+–gold2:   #dfc07a;
+–gold3:   #edd898;
+–gold-a:  rgba(201,165,90,0.12);
+–gold-b:  rgba(201,165,90,0.20);
+
+–emerald: #3d9e72;
+–emerald-a: rgba(61,158,114,0.12);
+–rose:    #c25555;
+–rose-a:  rgba(194,85,85,0.12);
+–sapphire:#4278c8;
+–sap-a:   rgba(66,120,200,0.12);
+–amber:   #c88038;
+–amber-a: rgba(200,128,56,0.12);
+–violet:  #7858c8;
+–violet-a:rgba(120,88,200,0.12);
+–cyan:    #2d9eb0;
+–cyan-a:  rgba(45,158,176,0.12);
+
+–r:   12px;
+–r-s: 8px;
+–r-x: 5px;
+–sidebar-w: 228px;
+–header-h:  58px;
+–ease: cubic-bezier(.4,0,.2,1);
+–t: 0.16s var(–ease);
+}
+
+/* ── RESET ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+::-webkit-scrollbar { width:3px; height:3px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(–bg5); border-radius:3px; }
+html, body { height:100%; background:var(–bg); color:var(–txt); font-family:‘Geist’,sans-serif; font-size:14px; overflow:hidden; line-height:1.5; }
+input, select, textarea, button { font-family:inherit; }
+
+/* ════════════════════════════════════════════
+LAYOUT SHELL
+════════════════════════════════════════════ */
+#app { display:flex; height:100vh; position:relative; overflow:hidden; }
+
+/* ════════════════════════════════════════════
+SIDEBAR
+════════════════════════════════════════════ */
+#sidebar {
+width:var(–sidebar-w); flex-shrink:0;
+background:var(–bg1); border-right:1px solid var(–border);
+display:flex; flex-direction:column; z-index:300;
+transition:transform .28s var(–ease);
+}
+.sb-brand {
+padding:18px 16px 16px;
+border-bottom:1px solid var(–border);
+display:flex; align-items:center; gap:10px;
+}
+.sb-mark {
+width:34px; height:34px; border-radius:9px;
+background:linear-gradient(135deg,var(–gold),var(–gold3));
+display:flex; align-items:center; justify-content:center;
+font-size:16px; flex-shrink:0;
+box-shadow:0 4px 14px rgba(201,165,90,0.4);
+}
+.sb-wordmark {
+font-family:‘Cormorant Garamond’,serif;
+font-size:21px; font-weight:600; letter-spacing:-.3px; color:var(–txt);
+}
+.sb-wordmark em { color:var(–gold); font-style:italic; }
+
+.sb-nav { flex:1; overflow-y:auto; padding:10px 8px 8px; }
+.sb-group { margin-bottom:4px; }
+.sb-group-label {
+font-size:9px; font-weight:700; letter-spacing:1.8px;
+text-transform:uppercase; color:var(–txt4);
+padding:8px 10px 5px;
+}
+.nav-link {
+display:flex; align-items:center; gap:9px;
+padding:8px 10px; border-radius:var(–r-s);
+cursor:pointer; color:var(–txt3); font-size:13px; font-weight:400;
+transition:all var(–t); position:relative; user-select:none;
+white-space:nowrap;
+}
+.nav-link:hover { background:var(–bg3); color:var(–txt2); }
+.nav-link.on { background:var(–gold-b); color:var(–gold2); font-weight:500; }
+.nav-link .ico { font-size:15px; width:19px; text-align:center; flex-shrink:0; }
+.nav-badge {
+margin-left:auto; font-size:9.5px; font-weight:700;
+padding:1.5px 6px; border-radius:20px; min-width:18px; text-align:center;
+background:var(–bg4); color:var(–txt3);
+}
+.nav-badge.red { background:var(–rose-a); color:var(–rose); }
+.nav-badge.gold { background:var(–gold-a); color:var(–gold); }
+
+.sb-footer {
+padding:10px 8px;
+border-top:1px solid var(–border);
+}
+.sb-user {
+display:flex; align-items:center; gap:9px;
+padding:9px 10px; border-radius:var(–r-s);
+cursor:pointer; transition:background var(–t);
+}
+.sb-user:hover { background:var(–bg3); }
+.sb-ava {
+width:32px; height:32px; border-radius:8px; flex-shrink:0;
+background:var(–gold-a); border:1.5px solid var(–gold);
+display:flex; align-items:center; justify-content:center;
+font-family:‘Cormorant Garamond’,serif; font-size:15px; color:var(–gold);
+}
+.sb-name { font-size:12.5px; font-weight:600; color:var(–txt); }
+.sb-role { font-size:10.5px; color:var(–txt3); }
+
+/* ════════════════════════════════════════════
+MAIN
+════════════════════════════════════════════ */
+#main { flex:1; display:flex; flex-direction:column; min-width:0; overflow:hidden; }
+
+/* ── TOPBAR ── */
+#topbar {
+height:var(–header-h); background:var(–bg1);
+border-bottom:1px solid var(–border);
+display:flex; align-items:center; padding:0 20px; gap:10px;
+flex-shrink:0; position:relative; z-index:100;
+}
+.menu-btn {
+display:none; background:none; border:none;
+color:var(–txt2); cursor:pointer; font-size:18px; padding:4px;
+}
+.search-box {
+flex:1; max-width:340px; position:relative;
+}
+.search-box input {
+width:100%; background:var(–bg3); border:1px solid var(–border);
+border-radius:10px; padding:8px 12px 8px 35px;
+color:var(–txt); font-size:13px; outline:none;
+transition:all var(–t);
+}
+.search-box input::placeholder { color:var(–txt3); }
+.search-box input:focus { border-color:var(–gold); background:var(–bg4); }
+.search-ico { position:absolute; left:11px; top:50%; transform:translateY(-50%); color:var(–txt3); font-size:14px; pointer-events:none; }
+
+.tb-actions { margin-left:auto; display:flex; align-items:center; gap:7px; }
+.icn-btn {
+width:35px; height:35px; border-radius:var(–r-s);
+border:1px solid var(–border); background:var(–bg3);
+cursor:pointer; display:flex; align-items:center; justify-content:center;
+font-size:15px; color:var(–txt2); transition:all var(–t); position:relative;
+}
+.icn-btn:hover { border-color:var(–border2); color:var(–txt); }
+.icn-btn .dot {
+position:absolute; top:5px; right:5px;
+width:6px; height:6px; background:var(–gold);
+border-radius:50%; border:1.5px solid var(–bg1);
+}
+.add-btn {
+display:flex; align-items:center; gap:6px;
+padding:0 16px; height:35px; border-radius:var(–r-s);
+background:var(–gold); border:none; color:#000;
+font-size:12.5px; font-weight:700; cursor:pointer;
+transition:background var(–t); white-space:nowrap;
+}
+.add-btn:hover { background:var(–gold2); }
+
+/* ── CONTENT ── */
+#content {
+flex:1; overflow-y:auto; padding:24px 26px;
+background:var(–bg);
+}
+#content::-webkit-scrollbar { width:4px; }
+
+/* ════════════════════════════════════════════
+VIEWS
+════════════════════════════════════════════ */
+.view { display:none; animation:fadeIn .2s var(–ease); }
+.view.on { display:block; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:none; } }
+
+/* ── PAGE HEADER ── */
+.pg-head { margin-bottom:22px; }
+.pg-title {
+font-family:‘Cormorant Garamond’,serif;
+font-size:28px; font-weight:500; letter-spacing:-.5px;
+color:var(–txt); line-height:1.1;
+}
+.pg-title em { color:var(–gold); font-style:italic; }
+.pg-sub { font-size:12.5px; color:var(–txt3); margin-top:4px; }
+
+/* ════════════════════════════════════════════
+STAT CARDS
+════════════════════════════════════════════ */
+.stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:20px; }
+.stat {
+background:var(–surface); border:1px solid var(–border);
+border-radius:var(–r); padding:16px 18px;
+cursor:pointer; position:relative; overflow:hidden;
+transition:all var(–t);
+}
+.stat:hover { border-color:var(–border2); transform:translateY(-1px); box-shadow:var(–shadow); }
+.stat-bar {
+position:absolute; top:0; left:0; right:0; height:2px;
+background:linear-gradient(90deg,var(–gold),var(–gold3));
+opacity:0; transition:opacity var(–t);
+}
+.stat:hover .stat-bar { opacity:1; }
+.stat-ico { position:absolute; right:14px; top:14px; font-size:20px; opacity:.08; }
+.stat-lbl { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.9px; color:var(–txt3); margin-bottom:9px; }
+.stat-val { font-family:‘Cormorant Garamond’,serif; font-size:30px; font-weight:500; letter-spacing:-1px; color:var(–txt); line-height:1; }
+.stat-delta { font-size:11px; margin-top:5px; display:flex; align-items:center; gap:3px; }
+.up { color:var(–emerald); }
+.dn { color:var(–rose); }
+
+/* ════════════════════════════════════════════
+CARD COMPONENT
+════════════════════════════════════════════ */
+.card {
+background:var(–surface); border:1px solid var(–border);
+border-radius:var(–r); overflow:hidden;
+transition:border-color var(–t), background var(–t);
+}
+.card-hd {
+padding:13px 18px; display:flex; align-items:center;
+justify-content:space-between; border-bottom:1px solid var(–border);
+}
+.card-title { font-size:13px; font-weight:600; color:var(–txt); }
+.card-link { font-size:11.5px; color:var(–txt3); cursor:pointer; transition:color var(–t); }
+.card-link:hover { color:var(–gold); }
+
+/* ════════════════════════════════════════════
+DASHBOARD
+════════════════════════════════════════════ */
+.dash-row1 { display:grid; grid-template-columns:1.55fr 1fr; gap:14px; margin-bottom:14px; }
+.dash-row2 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+
+/* Lead rows */
+.lead-row {
+display:flex; align-items:center; gap:11px;
+padding:10px 18px; border-bottom:1px solid var(–border);
+cursor:pointer; transition:background var(–t);
+}
+.lead-row:last-child { border-bottom:none; }
+.lead-row:hover { background:var(–bg3); }
+.lead-ava {
+width:38px; height:38px; border-radius:10px; flex-shrink:0;
+display:flex; align-items:center; justify-content:center;
+font-family:‘Cormorant Garamond’,serif; font-size:17px;
+border:1.5px solid;
+}
+.lead-name { font-size:13px; font-weight:600; color:var(–txt); }
+.lead-sub { font-size:11px; color:var(–txt3); margin-top:1px; }
+
+/* Type badges */
+.type-tag {
+font-size:9.5px; font-weight:700; text-transform:uppercase;
+letter-spacing:.5px; padding:2px 8px; border-radius:5px;
+}
+.t-buyer   { background:var(–sap-a); color:var(–sapphire); }
+.t-seller  { background:var(–amber-a); color:var(–amber); }
+.t-investor{ background:var(–violet-a); color:var(–violet); }
+.t-tenant  { background:var(–cyan-a); color:var(–cyan); }
+
+/* Mini bar chart */
+.bar-chart { display:flex; align-items:flex-end; gap:5px; }
+.bc { display:flex; flex-direction:column; align-items:center; gap:3px; flex:1; }
+.bc-bar {
+width:100%; border-radius:4px 4px 0 0; min-height:3px;
+transition:all .4s var(–ease); cursor:pointer;
+background:var(–bg4); border:1px solid var(–border);
+}
+.bc-bar:hover, .bc-bar.hi { background:var(–gold); border-color:var(–gold); }
+.bc-lbl, .bc-val { font-size:9.5px; color:var(–txt3); }
+.bc-val { font-weight:600; }
+
+/* Mini calendar */
+.mini-cal-hd {
+padding:12px 16px; display:flex; align-items:center;
+justify-content:space-between; border-bottom:1px solid var(–border);
+}
+.mini-cal-month {
+font-family:‘Cormorant Garamond’,serif; font-size:15px; font-weight:500;
+}
+.mini-cal-nav { display:flex; gap:4px; }
+.mcn-btn {
+width:24px; height:24px; border-radius:6px;
+border:1px solid var(–border); background:transparent;
+cursor:pointer; display:flex; align-items:center; justify-content:center;
+color:var(–txt2); font-size:12px; transition:all var(–t);
+}
+.mcn-btn:hover { border-color:var(–border2); color:var(–txt); }
+.mini-cal-grid { padding:8px 12px 12px; }
+.mini-dow { display:grid; grid-template-columns:repeat(7,1fr); margin-bottom:4px; }
+.mini-dow div { text-align:center; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:.9px; color:var(–txt4); padding:3px 0; }
+.mini-days { display:grid; grid-template-columns:repeat(7,1fr); gap:1px; }
+.mday {
+aspect-ratio:1; display:flex; align-items:center; justify-content:center;
+border-radius:6px; font-size:11px; cursor:pointer; color:var(–txt3);
+transition:all var(–t); position:relative;
+}
+.mday:hover { background:var(–bg4); color:var(–txt); }
+.mday.today { background:var(–gold-b); color:var(–gold2); font-weight:700; }
+.mday.other { opacity:.22; pointer-events:none; }
+.mday.has::after {
+content:’’; position:absolute; bottom:2px; left:50%; transform:translateX(-50%);
+width:3px; height:3px; border-radius:50%; background:var(–gold);
+}
+.mday.today.has::after { background:#000; }
+
+/* Event rows in dash */
+.ev-row {
+display:flex; align-items:flex-start; gap:10px;
+padding:10px 16px; border-bottom:1px solid var(–border);
+cursor:pointer; transition:background var(–t);
+}
+.ev-row:last-child { border-bottom:none; }
+.ev-row:hover { background:var(–bg3); }
+.ev-stripe { width:2.5px; height:36px; border-radius:2px; flex-shrink:0; margin-top:2px; }
+.ev-time { font-size:11px; font-weight:700; color:var(–gold2); min-width:36px; margin-top:2px; }
+.ev-name { font-size:12.5px; font-weight:600; color:var(–txt); }
+.ev-meta { font-size:11px; color:var(–txt3); margin-top:1px; }
+
+/* Task rows in dash */
+.task-row {
+display:flex; align-items:center; gap:10px;
+padding:9px 16px; border-bottom:1px solid var(–border);
+transition:background var(–t);
+}
+.task-row:last-child { border-bottom:none; }
+.task-row:hover { background:var(–bg3); }
+.t-cb {
+width:18px; height:18px; border-radius:50%;
+border:1.5px solid var(–border3); display:flex; align-items:center;
+justify-content:center; flex-shrink:0; cursor:pointer;
+transition:all var(–t); font-size:10px;
+}
+.t-cb:hover { border-color:var(–emerald); }
+.t-cb.done { background:var(–emerald); border-color:var(–emerald); color:#fff; }
+.t-text { flex:1; font-size:12.5px; font-weight:500; color:var(–txt); }
+.t-text.done { text-decoration:line-through; color:var(–txt3); }
+.t-due { font-size:10.5px; color:var(–txt3); }
+.t-due.late { color:var(–rose); }
+.prio { font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.4px; padding:2px 7px; border-radius:5px; }
+.ph { background:var(–rose-a); color:var(–rose); }
+.pm { background:var(–amber-a); color:var(–amber); }
+.pl { background:var(–emerald-a); color:var(–emerald); }
+
+/* ════════════════════════════════════════════
+PIPELINE — DRAG & DROP
+════════════════════════════════════════════ */
+.pipeline-wrap {
+display:grid; grid-template-columns:repeat(5,1fr); gap:10px;
+padding-bottom:8px;
+}
+.pl-col {
+background:var(–surface); border:1px solid var(–border);
+border-radius:var(–r); padding:11px; min-height:240px;
+transition:all var(–t); position:relative;
+}
+.pl-col.drag-over {
+border-color:var(–gold);
+background:var(–gold-a);
+box-shadow:0 0 0 2px var(–gold-b);
+}
+.pl-col-hd {
+display:flex; align-items:center; justify-content:space-between;
+margin-bottom:10px; padding:0 2px;
+}
+.pl-col-title { font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.7px; }
+.pl-col-count {
+font-size:9.5px; font-weight:700; background:var(–bg4);
+border-radius:10px; padding:2px 7px; color:var(–txt2);
+}
+.pl-col-total { font-size:10px; color:var(–txt3); margin-bottom:10px; font-weight:500; }
+
+/* Deal cards */
+.deal-card {
+background:var(–bg1); border:1px solid var(–border);
+border-radius:var(–r-s); padding:11px 12px; margin-bottom:7px;
+cursor:grab; transition:all var(–t); user-select:none;
+position:relative;
+}
+.deal-card:hover { border-color:var(–border2); box-shadow:var(–shadow); transform:translateX(2px); }
+.deal-card.dragging {
+opacity:.5; cursor:grabbing;
+transform:rotate(2deg) scale(1.02);
+}
+.deal-card.drag-placeholder {
+background:transparent;
+border:1.5px dashed var(–gold);
+opacity:.5; cursor:default;
+}
+.deal-name { font-size:12.5px; font-weight:600; color:var(–txt); margin-bottom:2px; }
+.deal-addr { font-size:11px; color:var(–txt3); margin-bottom:8px; }
+.deal-foot { display:flex; align-items:center; justify-content:space-between; }
+.deal-price { font-family:‘Cormorant Garamond’,serif; font-size:14px; color:var(–gold2); }
+.deal-mini-ava {
+width:21px; height:21px; border-radius:5px; flex-shrink:0;
+display:flex; align-items:center; justify-content:center;
+font-size:9px; font-weight:700; border:1.5px solid;
+}
+.deal-prog { height:2.5px; background:var(–bg5); border-radius:2px; margin-top:9px; }
+.deal-prog-bar { height:100%; border-radius:2px; transition:width .4s; }
+
+/* Drop zone active */
+.pl-drop-zone {
+min-height:40px; border:1.5px dashed transparent;
+border-radius:var(–r-s); transition:all var(–t); margin-top:4px;
+display:flex; align-items:center; justify-content:center;
+font-size:11.5px; color:transparent;
+}
+.pl-col.drag-over .pl-drop-zone {
+border-color:var(–gold); color:var(–txt3);
+}
+.pl-add {
+text-align:center; padding:8px; font-size:11.5px; color:var(–txt3);
+cursor:pointer; border:1px dashed var(–border2); border-radius:var(–r-s);
+margin-top:4px; transition:all var(–t);
+}
+.pl-add:hover { border-color:var(–gold); color:var(–gold); }
+
+/* ════════════════════════════════════════════
+CONTACTS
+════════════════════════════════════════════ */
+.filter-row { display:flex; align-items:center; gap:7px; margin-bottom:16px; flex-wrap:wrap; }
+.chip {
+padding:5px 13px; border-radius:20px;
+border:1px solid var(–border); background:transparent;
+color:var(–txt2); font-size:12px; cursor:pointer; transition:all var(–t);
+}
+.chip:hover, .chip.on { border-color:var(–gold); color:var(–gold); background:var(–gold-a); }
+.contacts-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:10px; }
+.cc {
+background:var(–surface); border:1px solid var(–border);
+border-radius:var(–r); padding:16px; cursor:pointer;
+transition:all var(–t); position:relative;
+}
+.cc:hover { border-color:var(–border2); transform:translateY(-2px); box-shadow:var(–shadow); }
+.cc-ava-row { display:flex; align-items:flex-start; gap:11px; margin-bottom:12px; }
+.cc-ava {
+width:44px; height:44px; border-radius:11px; flex-shrink:0;
+display:flex; align-items:center; justify-content:center;
+font-family:‘Cormorant Garamond’,serif; font-size:19px;
+border:1.5px solid;
+}
+.cc-name { font-size:14px; font-weight:600; color:var(–txt); margin-bottom:2px; }
+.cc-loc { font-size:11px; color:var(–txt3); }
+.cc-type-badge {
+position:absolute; top:13px; right:13px;
+font-size:9.5px; font-weight:700; text-transform:uppercase;
+letter-spacing:.5px; padding:2px 8px; border-radius:5px;
+}
+.cc-details { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-bottom:12px; }
+.cc-detail { font-size:11.5px; color:var(–txt3); display:flex; align-items:center; gap:4px; overflow:hidden; }
+.cc-detail span { color:var(–txt2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cc-btns { display:flex; gap:5px; }
+.cc-btn {
+flex:1; padding:6px 4px; border-radius:7px;
+border:1px solid var(–border); background:var(–bg3);
+color:var(–txt2); font-size:11.5px; cursor:pointer;
+transition:all var(–t); display:flex; align-items:center; justify-content:center; gap:3px;
+}
+.cc-btn:hover { border-color:var(–gold); color:var(–gold); }
+.cc-score { display:flex; align-items:center; gap:3px; margin-top:10px; padding-top:9px; border-top:1px solid var(–border); }
+.s-dot { width:6px; height:6px; border-radius:50%; background:var(–bg5); }
+.s-dot.on { background:var(–gold); }
+.s-lbl { font-size:10.5px; color:var(–txt3); margin-left:5px; }
+
+/* ════════════════════════════════════════════
+CALENDAR
+════════════════════════════════════════════ */
+.cal-layout { display:grid; grid-template-columns:1fr 300px; gap:14px; }
+.cal-card { background:var(–surface); border:1px solid var(–border); border-radius:var(–r); }
+.cal-card-hd {
+padding:13px 18px; display:flex; align-items:center;
+justify-content:space-between; border-bottom:1px solid var(–border);
+}
+.cal-title { font-family:‘Cormorant Garamond’,serif; font-size:18px; font-weight:500; }
+.cal-nav { display:flex; gap:4px; }
+.cn-btn {
+width:26px; height:26px; border-radius:6px;
+border:1px solid var(–border); background:transparent;
+cursor:pointer; display:flex; align-items:center; justify-content:center;
+color:var(–txt2); font-size:13px; transition:all var(–t);
+}
+.cn-btn:hover { border-color:var(–border2); color:var(–txt); }
+.cal-dow { display:grid; grid-template-columns:repeat(7,1fr); padding:8px 16px 2px; }
+.cal-dow div { text-align:center; font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.9px; color:var(–txt4); padding:5px 0; }
+.cal-days { display:grid; grid-template-columns:repeat(7,1fr); padding:4px 16px 16px; gap:2px; }
+.cday {
+aspect-ratio:1; display:flex; align-items:center; justify-content:center;
+border-radius:8px; font-size:13px; cursor:pointer;
+transition:all var(–t); position:relative; color:var(–txt2);
+}
+.cday:hover { background:var(–bg4); color:var(–txt); }
+.cday.today { background:var(–gold-b); color:var(–gold2); font-weight:700; }
+.cday.sel { background:var(–gold)!important; color:#000!important; font-weight:700; }
+.cday.other { opacity:.2; pointer-events:none; }
+.cday.has::after {
+content:’’; position:absolute; bottom:3px; left:50%; transform:translateX(-50%);
+width:4px; height:4px; border-radius:50%; background:var(–gold);
+}
+.cday.today.has::after { background:#000; }
+.cday.sel.has::after { background:#000; }
+
+.ev-list { display:flex; flex-direction:column; gap:7px; }
+.ev-card {
+background:var(–surface); border:1px solid var(–border);
+border-radius:var(–r-s); padding:11px 13px;
+display:flex; gap:10px; cursor:pointer; transition:all var(–t);
+}
+.ev-card:hover { border-color:var(–border2); }
+.ev-card-stripe { width:3px; border-radius:2px; flex-shrink:0; }
+.ev-card-body { flex:1; }
+.ev-card-title { font-size:12.5px; font-weight:600; color:var(–txt); margin-bottom:2px; }
+.ev-card-meta { font-size:11px; color:var(–txt3); line-height:1.65; }
+.ev-card-type {
+font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.4px;
+padding:2px 7px; border-radius:5px; display:inline-block; margin-top:5px;
+}
+
+/* ════════════════════════════════════════════
+REMINDERS PAGE
+════════════════════════════════════════════ */
+.rem-card {
+background:var(–surface); border:1px solid var(–border);
+border-radius:var(–r-s); padding:12px 15px;
+display:flex; align-items:flex-start; gap:11px;
+margin-bottom:7px; transition:all var(–t);
+}
+.rem-card:hover { border-color:var(–border2); }
+.rem-cb {
+width:20px; height:20px; border-radius:50%; flex-shrink:0;
+border:1.5px solid var(–border3); display:flex; align-items:center;
+justify-content:center; cursor:pointer; transition:all var(–t); font-size:11px;
+margin-top:1px;
+}
+.rem-cb:hover { border-color:var(–emerald); }
+.rem-cb.done { background:var(–emerald); border-color:var(–emerald); color:#fff; }
+.rem-title { font-size:13px; font-weight:500; color:var(–txt); margin-bottom:3px; }
+.rem-title.done { text-decoration:line-through; color:var(–txt3); }
+.rem-info { font-size:11px; color:var(–txt3); }
+.rem-info.late { color:var(–rose); }
+
+/* ════════════════════════════════════════════
+ANALYTICS
+════════════════════════════════════════════ */
+.ana-layout { display:grid; grid-template-columns:2fr 1fr; gap:14px; margin-bottom:14px; }
+.donut-wrap { display:flex; flex-direction:column; align-items:center; padding:8px 0; }
+.donut-legend { width:100%; display:flex; flex-direction:column; gap:6px; margin-top:12px; }
+.dl-row { display:flex; align-items:center; gap:7px; font-size:11.5px; color:var(–txt2); }
+.dl-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.ana-table { width:100%; border-collapse:collapse; }
+.ana-table th { padding:9px 15px; text-align:left; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.8px; color:var(–txt3); border-bottom:1px solid var(–border); }
+.ana-table td { padding:11px 15px; font-size:13px; border-bottom:1px solid var(–border); color:var(–txt); transition:background var(–t); }
+.ana-table tr:last-child td { border-bottom:none; }
+.ana-table tr:hover td { background:var(–bg3); }
+
+/* ════════════════════════════════════════════
+INTEGRATIONS
+════════════════════════════════════════════ */
+.int-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(155px,1fr)); gap:10px; }
+.int-card {
+background:var(–surface); border:1px solid var(–border);
+border-radius:var(–r); padding:17px; text-align:center;
+cursor:pointer; transition:all var(–t);
+}
+.int-card:hover { border-color:var(–border2); transform:translateY(-2px); box-shadow:var(–shadow); }
+.int-card.on { border-color:var(–emerald); }
+.int-ico { font-size:30px; margin-bottom:8px; }
+.int-name { font-size:13px; font-weight:600; color:var(–txt); margin-bottom:3px; }
+.int-status { font-size:11px; color:var(–txt3); }
+.int-status.on { color:var(–emerald); }
+.int-btn {
+margin-top:10px; padding:5px 12px; border-radius:20px;
+border:1px solid var(–border); background:transparent;
+color:var(–txt2); font-size:11.5px; cursor:pointer;
+transition:all var(–t); width:100%;
+}
+.int-btn:hover { border-color:var(–gold); color:var(–gold); }
+.int-btn.on { background:var(–emerald-a); border-color:var(–emerald); color:var(–emerald); }
+
+/* ════════════════════════════════════════════
+SECTION DIVIDER
+════════════════════════════════════════════ */
+.sec-div {
+font-size:10px; font-weight:700; text-transform:uppercase;
+letter-spacing:1.2px; color:var(–txt3);
+margin:14px 0 8px; display:flex; align-items:center; gap:7px;
+}
+.sec-div::after { content:’’; flex:1; height:1px; background:var(–border); }
+
+/* ════════════════════════════════════════════
+CONTACT PANEL
+════════════════════════════════════════════ */
+#panel-bg {
+position:fixed; inset:0; background:rgba(0,0,0,.5);
+z-index:490; display:none; backdrop-filter:blur(3px);
+}
+#panel-bg.on { display:block; }
+#cpanel {
+position:fixed; top:0; right:0; width:490px; height:100vh;
+background:var(–bg2); border-left:1px solid var(–border);
+z-index:500; transform:translateX(100%);
+transition:transform .3s var(–ease);
+display:flex; flex-direction:column; box-shadow:var(–shadow2);
+}
+#cpanel.on { transform:none; }
+
+.cp-header {
+padding:15px 18px; display:flex; align-items:center; gap:12px;
+border-bottom:1px solid var(–border); flex-shrink:0;
+background:var(–bg1);
+}
+.cp-ava {
+width:52px; height:52px; border-radius:13px; flex-shrink:0;
+display:flex; align-items:center; justify-content:center;
+font-family:‘Cormorant Garamond’,serif; font-size:22px;
+border:2px solid;
+}
+.cp-name { font-family:‘Cormorant Garamond’,serif; font-size:21px; font-weight:500; letter-spacing:-.3px; color:var(–txt); }
+.cp-sub { font-size:11.5px; color:var(–txt3); margin-top:2px; display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+.cp-close {
+width:30px; height:30px; border-radius:7px;
+background:var(–bg3); border:1px solid var(–border);
+cursor:pointer; display:flex; align-items:center; justify-content:center;
+font-size:14px; color:var(–txt2); transition:all var(–t); margin-left:auto; flex-shrink:0;
+}
+.cp-close:hover { border-color:var(–border2); color:var(–txt); }
+
+.cp-quick {
+padding:10px 14px; display:flex; gap:6px;
+border-bottom:1px solid var(–border); flex-shrink:0;
+background:var(–bg1); flex-wrap:wrap;
+}
+.qb {
+flex:1; min-width:56px; padding:8px 5px;
+border-radius:8px; border:1px solid var(–border);
+background:var(–bg3); cursor:pointer; color:var(–txt2);
+font-size:10.5px; transition:all var(–t);
+display:flex; flex-direction:column; align-items:center; gap:3px;
+font-weight:500;
+}
+.qb:hover { border-color:var(–gold); color:var(–gold); }
+.qb-ico { font-size:16px; }
+
+.cp-tabs {
+display:flex; border-bottom:1px solid var(–border);
+flex-shrink:0; overflow-x:auto; background:var(–bg1);
+}
+.cp-tabs::-webkit-scrollbar { display:none; }
+.ctab {
+padding:10px 13px; font-size:11.5px; font-weight:600;
+color:var(–txt3); cursor:pointer; white-space:nowrap;
+border-bottom:2px solid transparent; transition:all var(–t);
+margin-bottom:-1px;
+}
+.ctab:hover { color:var(–txt2); }
+.ctab.on { color:var(–gold); border-bottom-color:var(–gold); }
+
+.cp-body { flex:1; overflow-y:auto; background:var(–bg); }
+.cp-body::-webkit-scrollbar { width:3px; }
+.tp { display:none; padding:15px 17px; }
+.tp.on { display:block; }
+
+/* Props grid */
+.props-grid { display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-bottom:14px; }
+.prop {
+background:var(–surface); border:1px solid var(–border);
+border-radius:var(–r-s); padding:10px 12px;
+}
+.prop-l { font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.8px; color:var(–txt3); margin-bottom:3px; }
+.prop-v { font-size:13px; font-weight:500; color:var(–txt); }
+.prop-v.gold { color:var(–gold2); font-family:‘Cormorant Garamond’,serif; font-size:16px; }
+
+/* Notes input */
+.note-wrap {
+background:var(–surface); border:1px solid var(–border);
+border-radius:var(–r-s); overflow:hidden; margin-bottom:13px;
+transition:border-color var(–t);
+}
+.note-wrap:focus-within { border-color:var(–gold); }
+.note-ta {
+width:100%; background:transparent; border:none;
+padding:10px 12px; color:var(–txt); font-size:13px;
+resize:none; height:74px; outline:none; line-height:1.6;
+}
+.note-footer-bar {
+padding:7px 11px; border-top:1px solid var(–border);
+display:flex; align-items:center; justify-content:space-between;
+}
+.note-hint { font-size:10.5px; color:var(–txt3); }
+.save-note-btn {
+padding:5px 14px; border-radius:6px; background:var(–gold);
+border:none; color:#000; font-size:11.5px; font-weight:700;
+cursor:pointer; transition:background var(–t);
+}
+.save-note-btn:hover { background:var(–gold2); }
+
+/* Notes list */
+.note-item {
+background:var(–surface); border:1px solid var(–border);
+border-left:2.5px solid var(–gold);
+border-radius:0 var(–r-s) var(–r-s) 0;
+padding:10px 12px; margin-bottom:7px;
+}
+.note-text { font-size:12.5px; color:var(–txt2); line-height:1.65; margin-bottom:5px; }
+.note-meta { display:flex; align-items:center; justify-content:space-between; }
+.note-ts { font-size:10.5px; color:var(–txt3); }
+.note-del {
+font-size:11px; color:var(–txt3); cursor:pointer;
+padding:2px 6px; border-radius:4px; transition:all var(–t);
+border:1px solid transparent;
+}
+.note-del:hover { color:var(–rose); border-color:var(–rose-a); background:var(–rose-a); }
+
+/* Log add button */
+.log-add {
+width:100%; padding:9px 12px; background:var(–gold);
+border:none; border-radius:var(–r-s); color:#000;
+font-size:12.5px; font-weight:700; cursor:pointer;
+transition:background var(–t); margin-bottom:12px;
+display:flex; align-items:center; justify-content:center; gap:6px;
+}
+.log-add:hover { background:var(–gold2); }
+
+.log-filters { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:12px; }
+.lf {
+padding:4px 11px; border-radius:20px;
+border:1px solid var(–border); background:transparent;
+color:var(–txt2); font-size:11.5px; cursor:pointer; transition:all var(–t);
+}
+.lf:hover, .lf.on { border-color:var(–gold); color:var(–gold); background:var(–gold-a); }
+
+/* Timeline */
+.tl { display:flex; flex-direction:column; }
+.tl-row { display:flex; gap:10px; padding-bottom:14px; position:relative; }
+.tl-row:not(:last-child)::before {
+content:’’; position:absolute; left:12px; top:25px; bottom:0;
+width:1px; background:var(–border2);
+}
+.tl-dot {
+width:24px; height:24px; border-radius:50%; flex-shrink:0; z-index:1;
+background:var(–surface); border:1.5px solid var(–border2);
+display:flex; align-items:center; justify-content:center; font-size:11px;
+}
+.tl-body { flex:1; }
+.tl-title { font-size:12.5px; font-weight:600; color:var(–txt); margin-bottom:1px; }
+.tl-ts { font-size:10.5px; color:var(–txt3); margin-bottom:5px; }
+.tl-text {
+font-size:12px; color:var(–txt2); background:var(–surface);
+border:1px solid var(–border); padding:8px 10px;
+border-radius:8px; line-height:1.65;
+}
+
+/* Files */
+.upload-btn {
+width:100%; padding:9px; border-radius:var(–r-s);
+border:1.5px dashed var(–border2); background:transparent;
+color:var(–txt3); font-size:12.5px; cursor:pointer;
+transition:all var(–t); margin-bottom:12px;
+display:flex; align-items:center; justify-content:center; gap:6px;
+}
+.upload-btn:hover { border-color:var(–gold); color:var(–gold); }
+.file-row {
+display:flex; align-items:center; gap:9px;
+background:var(–surface); border:1px solid var(–border);
+border-radius:var(–r-s); padding:10px 12px;
+margin-bottom:6px; cursor:pointer; transition:background var(–t);
+}
+.file-row:hover { background:var(–bg4); }
+.file-ico { font-size:22px; flex-shrink:0; }
+.file-name { font-size:12.5px; font-weight:500; color:var(–txt); margin-bottom:1px; }
+.file-size { font-size:10.5px; color:var(–txt3); }
+.file-dl { color:var(–txt3); font-size:14px; margin-left:auto; }
+
+/* Panel add button */
+.panel-add {
+width:100%; padding:8px; border-radius:var(–r-s);
+border:1.5px dashed var(–border2); background:transparent;
+color:var(–txt3); font-size:12px; cursor:pointer;
+transition:all var(–t); margin-bottom:12px;
+display:flex; align-items:center; justify-content:center; gap:5px;
+}
+.panel-add:hover { border-color:var(–gold); color:var(–gold); }
+
+/* Panel deals */
+.pdeal {
+background:var(–surface); border:1px solid var(–border);
+border-radius:var(–r-s); padding:12px; margin-bottom:8px;
+}
+.pdeal-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
+.pdeal-name { font-size:13px; font-weight:600; color:var(–txt); }
+.pdeal-price { font-family:‘Cormorant Garamond’,serif; font-size:14px; color:var(–gold2); }
+.pdeal-addr { font-size:11px; color:var(–txt3); margin-bottom:8px; }
+.pdeal-pb { height:3px; background:var(–bg5); border-radius:2px; }
+.pdeal-pb-fill { height:100%; border-radius:2px; background:var(–gold); }
+
+/* Quick links */
+.quick-links { display:flex; gap:6px; flex-wrap:wrap; }
+.ql {
+padding:5px 13px; border-radius:20px;
+border:1px solid var(–border); background:transparent;
+color:var(–txt2); font-size:11.5px; cursor:pointer; transition:all var(–t);
+}
+.ql:hover { border-color:var(–gold); color:var(–gold); }
+.ql.danger { border-color:var(–rose-a); color:var(–rose); }
+.ql.danger:hover { background:var(–rose-a); }
+
+/* ════════════════════════════════════════════
+MODALS
+════════════════════════════════════════════ */
+.mo {
+position:fixed; inset:0; background:rgba(0,0,0,.72);
+z-index:800; display:none; align-items:center; justify-content:center;
+backdrop-filter:blur(6px); padding:16px;
+}
+.mo.on { display:flex; animation:moIn .18s var(–ease); }
+@keyframes moIn { from { opacity:0; } to { opacity:1; } }
+.mo-box {
+background:var(–bg2); border:1px solid var(–border2);
+border-radius:15px; width:100%; max-height:90vh;
+overflow-y:auto; animation:boxIn .2s var(–ease);
+box-shadow:var(–shadow2);
+}
+.mo-box::-webkit-scrollbar { width:3px; }
+@keyframes boxIn { from { opacity:0; transform:translateY(8px) scale(.97); } to { opacity:1; transform:none; } }
+.mo-box.sm { max-width:400px; }
+.mo-box.md { max-width:480px; }
+.mo-box.lg { max-width:560px; }
+
+.mo-hd {
+padding:18px 22px 15px; display:flex; align-items:flex-start;
+justify-content:space-between; border-bottom:1px solid var(–border);
+}
+.mo-title { font-family:‘Cormorant Garamond’,serif; font-size:22px; font-weight:500; letter-spacing:-.3px; color:var(–txt); }
+.mo-sub { font-size:11.5px; color:var(–txt3); margin-top:2px; }
+.mo-x {
+width:28px; height:28px; border-radius:7px; background:var(–bg4);
+border:1px solid var(–border); cursor:pointer;
+display:flex; align-items:center; justify-content:center;
+font-size:13px; color:var(–txt2); transition:all var(–t); flex-shrink:0; margin-left:8px;
+}
+.mo-x:hover { border-color:var(–border2); color:var(–txt); }
+.mo-body { padding:20px 22px; }
+
+/* Form fields */
+.f { margin-bottom:14px; }
+.f2 { display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+.f3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:11px; }
+.fl {
+font-size:10px; font-weight:700; text-transform:uppercase;
+letter-spacing:.8px; color:var(–txt3); margin-bottom:5px; display:block;
+}
+.fl-opt { font-weight:400; text-transform:none; letter-spacing:0; color:var(–txt4); margin-left:3px; font-size:9.5px; }
+.fi, .fs, .fta {
+width:100%; background:var(–bg3); border:1px solid var(–border2);
+border-radius:var(–r-s); padding:9px 12px; color:var(–txt);
+font-size:13px; outline:none; transition:border-color var(–t);
+appearance:none;
+}
+.fi:focus, .fs:focus, .fta:focus { border-color:var(–gold); }
+.fta { resize:none; height:72px; line-height:1.6; }
+.f-sec {
+font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px;
+color:var(–txt3); padding:12px 0 8px; border-top:1px solid var(–border);
+margin-top:6px; display:flex; align-items:center; gap:5px;
+}
+.f-sec span { font-weight:400; text-transform:none; letter-spacing:0; color:var(–txt4); }
+
+/* Color picker */
+.color-row { display:flex; gap:8px; flex-wrap:wrap; }
+.cp-dot {
+width:26px; height:26px; border-radius:50%; cursor:pointer;
+border:2.5px solid transparent; transition:all var(–t);
+display:flex; align-items:center; justify-content:center; font-size:12px;
+}
+.cp-dot.on { border-color:#fff; transform:scale(1.15); }
+
+/* Modal footer */
+.mo-foot {
+display:flex; gap:8px; margin-top:18px;
+padding-top:15px; border-top:1px solid var(–border);
+}
+.mo-cancel {
+flex:1; padding:11px; background:var(–bg3);
+border:1px solid var(–border); border-radius:var(–r-s);
+color:var(–txt2); font-size:13px; cursor:pointer; transition:all var(–t);
+}
+.mo-cancel:hover { border-color:var(–border2); color:var(–txt); }
+.mo-save {
+flex:2; padding:11px; background:var(–gold);
+border:none; border-radius:var(–r-s);
+color:#000; font-size:13px; font-weight:700; cursor:pointer;
+transition:background var(–t);
+}
+.mo-save:hover { background:var(–gold2); }
+
+/* ════════════════════════════════════════════
+AI WIDGET
+════════════════════════════════════════════ */
+#ai-fab {
+position:fixed; bottom:22px; right:22px;
+width:48px; height:48px; background:var(–gold);
+border-radius:50%; cursor:pointer;
+display:flex; align-items:center; justify-content:center;
+font-size:20px; z-index:700;
+box-shadow:0 4px 20px rgba(201,165,90,.45);
+transition:all var(–t);
+}
+#ai-fab:hover { transform:scale(1.08); box-shadow:0 6px 28px rgba(201,165,90,.55); }
+#ai-win {
+position:fixed; bottom:78px; right:22px; width:315px;
+background:var(–bg2); border:1px solid var(–border2);
+border-radius:14px; z-index:700; display:none;
+flex-direction:column; overflow:hidden; box-shadow:var(–shadow2);
+animation:fadeIn .2s var(–ease);
+}
+#ai-win.on { display:flex; }
+.ai-hd {
+padding:11px 14px; background:var(–bg3);
+border-bottom:1px solid var(–border);
+display:flex; align-items:center; gap:8px;
+}
+.ai-online { width:7px; height:7px; border-radius:50%; background:var(–emerald); box-shadow:0 0 6px var(–emerald); }
+.ai-title { font-size:12.5px; font-weight:600; color:var(–txt); flex:1; }
+.ai-x { cursor:pointer; color:var(–txt3); font-size:15px; transition:color var(–t); }
+.ai-x:hover { color:var(–txt); }
+.ai-msgs { height:200px; overflow-y:auto; padding:11px; display:flex; flex-direction:column; gap:8px; }
+.ai-msg { max-width:85%; padding:8px 10px; border-radius:10px; font-size:12px; line-height:1.6; }
+.ai-msg.bot { background:var(–bg3); border:1px solid var(–border); color:var(–txt2); align-self:flex-start; border-radius:4px 10px 10px 10px; }
+.ai-msg.usr { background:var(–gold); color:#000; align-self:flex-end; font-weight:500; border-radius:10px 4px 10px 10px; }
+.ai-inp-row { display:flex; gap:6px; padding:9px 10px; border-top:1px solid var(–border); }
+.ai-inp { flex:1; background:var(–bg3); border:1px solid var(–border); border-radius:8px; padding:7px 9px; color:var(–txt); font-size:12px; outline:none; transition:border-color var(–t); }
+.ai-inp:focus { border-color:var(–gold); }
+.ai-send { width:30px; height:30px; border-radius:8px; background:var(–gold); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px; color:#000; transition:background var(–t); flex-shrink:0; }
+.ai-send:hover { background:var(–gold2); }
+
+/* ════════════════════════════════════════════
+TOAST
+════════════════════════════════════════════ */
+#toast {
+position:fixed; bottom:82px; left:50%;
+transform:translateX(-50%) translateY(8px);
+background:var(–bg4); border:1px solid var(–border2);
+border-radius:10px; padding:9px 18px;
+font-size:12.5px; font-weight:500; color:var(–txt);
+z-index:1000; opacity:0; pointer-events:none;
+transition:all .24s var(–ease); white-space:nowrap;
+box-shadow:var(–shadow);
+}
+#toast.on { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ════════════════════════════════════════════
+EMPTY STATE
+════════════════════════════════════════════ */
+.empty { text-align:center; padding:32px 16px; color:var(–txt3); }
+.empty-ico { font-size:34px; opacity:.35; margin-bottom:8px; }
+.empty-txt { font-size:13px; }
+
+/* ════════════════════════════════════════════
+MOBILE OVERLAY
+════════════════════════════════════════════ */
+#sb-ov { position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:200; display:none; }
+
+/* ════════════════════════════════════════════
+RESPONSIVE
+════════════════════════════════════════════ */
+@media (max-width:980px) {
+#sidebar { position:fixed; top:0; left:0; height:100%; transform:translateX(-100%); }
+#sidebar.on { transform:none; }
+.menu-btn { display:flex!important; }
+.stats-row { grid-template-columns:1fr 1fr; }
+.dash-row1 { grid-template-columns:1fr; }
+.dash-row2 { grid-template-columns:1fr 1fr; }
+.pipeline-wrap { grid-template-columns:repeat(3,1fr); }
+.ana-layout { grid-template-columns:1fr; }
+.cal-layout { grid-template-columns:1fr; }
+#cpanel { width:100%; }
+}
+@media (max-width:640px) {
+.stats-row { grid-template-columns:1fr 1fr; gap:8px; }
+.dash-row2 { grid-template-columns:1fr; }
+.contacts-grid { grid-template-columns:1fr; }
+.pipeline-wrap { display:flex; overflow-x:auto; padding-bottom:8px; }
+.pl-col { min-width:195px; flex-shrink:0; }
+#content { padding:14px 16px; }
+#ai-win { width:calc(100vw - 32px); right:16px; }
+}
+</style>
+
+</head>
+<body>
+<div id="app">
+<!-- HTML BODY + JS (to be appended after CSS) -->
+
+<!-- ══════════ SIDEBAR ══════════ -->
+
+<div id="sb-ov" onclick="sbClose()"></div>
+<nav id="sidebar">
+  <div class="sb-brand">
+    <div class="sb-mark">🏡</div>
+    <div class="sb-wordmark">Pro<em>pel</em></div>
+  </div>
+  <div class="sb-nav">
+    <div class="sb-group">
+      <div class="sb-group-label">Workspace</div>
+      <div class="nav-link on" onclick="go('dashboard',this)"><span class="ico">⊞</span>Dashboard</div>
+      <div class="nav-link" onclick="go('pipeline',this)"><span class="ico">◈</span>Pipeline<span class="nav-badge gold">12</span></div>
+      <div class="nav-link" onclick="go('analytics',this)"><span class="ico">◎</span>Analytics</div>
+    </div>
+    <div class="sb-group">
+      <div class="sb-group-label">People</div>
+      <div class="nav-link" onclick="go('contacts',this)"><span class="ico">◉</span>Contacts<span class="nav-badge">48</span></div>
+      <div class="nav-link" onclick="go('calendar',this)"><span class="ico">◷</span>Calendar<span class="nav-badge red">3</span></div>
+      <div class="nav-link" onclick="go('reminders',this)"><span class="ico">◌</span>Reminders<span class="nav-badge red">5</span></div>
+    </div>
+    <div class="sb-group">
+      <div class="sb-group-label">System</div>
+      <div class="nav-link" onclick="go('integrations',this)"><span class="ico">⬡</span>Integrations</div>
+      <div class="nav-link" onclick="go('settings',this)"><span class="ico">⚙</span>Settings</div>
+    </div>
+  </div>
+  <div class="sb-footer">
+    <div class="sb-user">
+      <div class="sb-ava">H</div>
+      <div style="flex:1;min-width:0">
+        <div class="sb-name">Haris Memic</div>
+        <div class="sb-role">Real Estate Agent · Cyprus</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ MAIN ══════════ -->
+
+<div id="main">
+  <div id="topbar">
+    <button class="menu-btn" onclick="sbToggle()">☰</button>
+    <div class="search-box">
+      <span class="search-ico">🔍</span>
+      <input type="text" placeholder="Search contacts, deals, events…" oninput="doSearch(this.value)">
+    </div>
+    <div class="tb-actions">
+      <div class="icn-btn" id="theme-btn" onclick="toggleTheme()" title="Toggle theme">🌙</div>
+      <div class="icn-btn" onclick="openMo('mo-event')" title="New Event">📅</div>
+      <div class="icn-btn" title="Notifications">🔔<div class="dot"></div></div>
+      <button class="add-btn" onclick="openMo('mo-contact')">＋ Add Contact</button>
+    </div>
+  </div>
+
+  <div id="content">
+
+```
+<!-- ══ DASHBOARD ══ -->
+<div class="view on" id="v-dashboard">
+  <div class="pg-head">
+    <div class="pg-title">Good morning, <em>Haris</em> 👋</div>
+    <div class="pg-sub" id="dash-date">Saturday · March 21, 2026</div>
+  </div>
+  <div class="stats-row">
+    <div class="stat" onclick="go('pipeline',null)">
+      <div class="stat-bar"></div><div class="stat-ico">◈</div>
+      <div class="stat-lbl">Active Deals</div>
+      <div class="stat-val">12</div>
+      <div class="stat-delta up">↑ 3 this week</div>
+    </div>
+    <div class="stat">
+      <div class="stat-bar" style="background:linear-gradient(90deg,var(--emerald),#6cd4a4)"></div><div class="stat-ico">💰</div>
+      <div class="stat-lbl">Pipeline Value</div>
+      <div class="stat-val" style="font-size:22px">€4.2M</div>
+      <div class="stat-delta up">↑ 12% vs last mo</div>
+    </div>
+    <div class="stat" onclick="go('contacts',null)">
+      <div class="stat-bar" style="background:linear-gradient(90deg,var(--sapphire),#7ab0f0)"></div><div class="stat-ico">◉</div>
+      <div class="stat-lbl">Total Contacts</div>
+      <div class="stat-val">48</div>
+      <div class="stat-delta up">↑ 5 new</div>
+    </div>
+    <div class="stat" onclick="go('reminders',null)">
+      <div class="stat-bar" style="background:linear-gradient(90deg,var(--rose),#e08888)"></div><div class="stat-ico">⚠</div>
+      <div class="stat-lbl">Follow-ups Due</div>
+      <div class="stat-val">7</div>
+      <div class="stat-delta dn">2 overdue</div>
+    </div>
+  </div>
+
+  <div class="dash-row1">
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-title">🔥 Hot Leads</div>
+        <div class="card-link" onclick="go('contacts',null)">View all →</div>
+      </div>
+      <div id="d-hot"></div>
+    </div>
+    <div class="card">
+      <div class="mini-cal-hd">
+        <div class="mini-cal-month" id="d-cal-lbl">March 2026</div>
+        <div class="mini-cal-nav">
+          <button class="mcn-btn" onclick="dCalNav(-1)">‹</button>
+          <button class="mcn-btn" onclick="dCalNav(1)">›</button>
+        </div>
+      </div>
+      <div class="mini-cal-grid">
+        <div class="mini-dow"><div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div></div>
+        <div class="mini-days" id="d-cal-days"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-row2">
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-title">📅 Today's Events</div>
+        <div class="card-link" onclick="go('calendar',null)">All →</div>
+      </div>
+      <div id="d-evs"></div>
+    </div>
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-title">⏰ Pending Tasks</div>
+        <div class="card-link" onclick="go('reminders',null)">All →</div>
+      </div>
+      <div id="d-tasks"></div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div class="card-title">📈 Closings 2026</div></div>
+      <div style="padding:14px 16px"><div class="bar-chart" id="d-chart" style="height:110px"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PIPELINE ══ -->
+<div class="view" id="v-pipeline">
+  <div class="pg-head">
+    <div class="pg-title">Deal <em>Pipeline</em></div>
+    <div class="pg-sub">Drag cards between stages to update progress</div>
+  </div>
+  <div class="pipeline-wrap" id="pipeline"></div>
+</div>
+
+<!-- ══ CONTACTS ══ -->
+<div class="view" id="v-contacts">
+  <div class="pg-head">
+    <div class="pg-title">Contact <em>Directory</em></div>
+    <div class="pg-sub" id="contacts-sub">48 contacts</div>
+  </div>
+  <div class="filter-row">
+    <button class="chip on" onclick="fContacts('all',this)">All (48)</button>
+    <button class="chip" onclick="fContacts('buyer',this)">Buyers</button>
+    <button class="chip" onclick="fContacts('seller',this)">Sellers</button>
+    <button class="chip" onclick="fContacts('investor',this)">Investors</button>
+    <button class="chip" onclick="fContacts('tenant',this)">Tenants</button>
+    <button class="chip" style="margin-left:auto;background:var(--gold);color:#000;border-color:var(--gold);font-weight:700" onclick="openMo('mo-contact')">＋ Add</button>
+  </div>
+  <div class="contacts-grid" id="contacts-grid"></div>
+</div>
+
+<!-- ══ CALENDAR ══ -->
+<div class="view" id="v-calendar">
+  <div class="pg-head">
+    <div class="pg-title">Calendar & <em>Events</em></div>
+    <div class="pg-sub">Schedule viewings, signings & follow-ups</div>
+  </div>
+  <div class="cal-layout">
+    <div>
+      <div class="cal-card">
+        <div class="cal-card-hd">
+          <div class="cal-title" id="cal-lbl">March 2026</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="cal-nav">
+              <button class="cn-btn" onclick="calNav(-1)">‹</button>
+              <button class="cn-btn" onclick="calNav(1)">›</button>
+            </div>
+            <button class="chip" onclick="openMo('mo-event')" style="padding:4px 12px;font-size:11.5px">＋ Event</button>
+          </div>
+        </div>
+        <div class="cal-dow"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
+        <div class="cal-days" id="cal-grid"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-title">Events</div>
+          <button class="chip" onclick="openMo('mo-event')" style="padding:3px 10px;font-size:11px">＋</button>
+        </div>
+        <div style="padding:10px"><div class="ev-list" id="ev-sidebar"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ REMINDERS ══ -->
+<div class="view" id="v-reminders">
+  <div class="pg-head">
+    <div class="pg-title">Tasks & <em>Reminders</em></div>
+    <div class="pg-sub">Never miss a follow-up</div>
+  </div>
+  <div class="filter-row">
+    <button class="chip on" onclick="fRems('all',this)">All</button>
+    <button class="chip" onclick="fRems('overdue',this)">Overdue</button>
+    <button class="chip" onclick="fRems('today',this)">Today</button>
+    <button class="chip" onclick="fRems('high',this)">High Priority</button>
+    <button class="chip" style="margin-left:auto;background:var(--gold);color:#000;border-color:var(--gold);font-weight:700" onclick="openMo('mo-reminder')">＋ Add Task</button>
+  </div>
+  <div id="rems-list"></div>
+</div>
+
+<!-- ══ ANALYTICS ══ -->
+<div class="view" id="v-analytics">
+  <div class="pg-head">
+    <div class="pg-title">Performance <em>Analytics</em></div>
+    <div class="pg-sub">Your real estate business at a glance</div>
+  </div>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-lbl">Closed YTD</div><div class="stat-val">8</div><div class="stat-delta up">↑ 2 vs last year</div></div>
+    <div class="stat"><div class="stat-lbl">Revenue YTD</div><div class="stat-val" style="font-size:20px">€182K</div><div class="stat-delta up">↑ 24%</div></div>
+    <div class="stat"><div class="stat-lbl">Avg Days to Close</div><div class="stat-val">34</div><div class="stat-delta up">↓ 6 days faster</div></div>
+    <div class="stat"><div class="stat-lbl">Conversion Rate</div><div class="stat-val">31%</div><div class="stat-delta up">↑ 4pts</div></div>
+  </div>
+  <div class="ana-layout">
+    <div class="card">
+      <div class="card-hd"><div class="card-title">📊 Monthly Closings 2026</div></div>
+      <div style="padding:14px 16px"><div class="bar-chart" id="ana-chart" style="height:150px"></div></div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><div class="card-title">🥧 Lead Sources</div></div>
+      <div style="padding:14px">
+        <div class="donut-wrap">
+          <svg width="120" height="120" viewBox="0 0 120 120" style="transform:rotate(-90deg)">
+            <circle cx="60" cy="60" r="44" fill="none" stroke="var(--bg4)" stroke-width="18"/>
+            <circle cx="60" cy="60" r="44" fill="none" stroke="var(--gold)" stroke-width="18" stroke-dasharray="110 166" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="44" fill="none" stroke="var(--sapphire)" stroke-width="18" stroke-dasharray="66 276" stroke-dashoffset="-110" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="44" fill="none" stroke="var(--emerald)" stroke-width="18" stroke-dasharray="44 276" stroke-dashoffset="-176" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="44" fill="none" stroke="var(--amber)" stroke-width="18" stroke-dasharray="56 276" stroke-dashoffset="-220" stroke-linecap="round"/>
+          </svg>
+          <div class="donut-legend">
+            <div class="dl-row"><div class="dl-dot" style="background:var(--gold)"></div>Referrals (40%)</div>
+            <div class="dl-row"><div class="dl-dot" style="background:var(--sapphire)"></div>Online Listings (24%)</div>
+            <div class="dl-row"><div class="dl-dot" style="background:var(--emerald)"></div>Walk-in (16%)</div>
+            <div class="dl-row"><div class="dl-dot" style="background:var(--amber)"></div>Social Media (20%)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="card-hd"><div class="card-title">🏆 Closed Deals</div></div>
+    <table class="ana-table"><thead><tr>
+      <th>Property</th><th>Client</th><th style="text-align:right">Value</th><th style="text-align:right">Commission</th><th>Status</th>
+    </tr></thead><tbody id="ana-rows"></tbody></table>
+  </div>
+</div>
+
+<!-- ══ INTEGRATIONS ══ -->
+<div class="view" id="v-integrations">
+  <div class="pg-head">
+    <div class="pg-title">Third-Party <em>Integrations</em></div>
+    <div class="pg-sub">Connect your tools and communication channels</div>
+  </div>
+  <div class="sec-div">💬 Messaging</div>
+  <div class="int-grid" id="int-msg"></div>
+  <div class="sec-div" style="margin-top:18px">🔧 Productivity</div>
+  <div class="int-grid" id="int-prod"></div>
+</div>
+
+<!-- ══ SETTINGS ══ -->
+<div class="view" id="v-settings">
+  <div class="pg-head"><div class="pg-title">Account <em>Settings</em></div></div>
+  <div class="card" style="max-width:520px">
+    <div class="card-hd"><div class="card-title">Profile</div></div>
+    <div style="padding:20px">
+      <div class="f"><label class="fl">Full Name</label><input class="fi" value="Haris Memic"></div>
+      <div class="f"><label class="fl">Email</label><input class="fi" value="haris@propel-re.com" type="email"></div>
+      <div class="f"><label class="fl">Phone</label><input class="fi" value="+357 99 123 456"></div>
+      <div class="f"><label class="fl">Agency</label><input class="fi" value="Propel Real Estate Cyprus"></div>
+      <div class="f"><label class="fl">License #</label><input class="fi" value="CY-REA-2024-8821"></div>
+      <div class="f">
+        <label class="fl">Theme</label>
+        <div style="display:flex;gap:8px">
+          <button class="chip on" id="th-dark" onclick="setTheme('dark')">🌙 Dark</button>
+          <button class="chip" id="th-light" onclick="setTheme('light')">☀️ Light</button>
+        </div>
+      </div>
+      <button class="mo-save" style="width:100%;margin-top:10px" onclick="toast('✅ Profile saved!')">Save Changes</button>
+    </div>
+  </div>
+</div>
+```
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ══════════ CONTACT PANEL ══════════ -->
+
+<div id="panel-bg" onclick="cpClose()"></div>
+<div id="cpanel">
+  <div class="cp-header">
+    <div class="cp-ava" id="cp-ava">?</div>
+    <div style="flex:1;min-width:0">
+      <div class="cp-name" id="cp-name">—</div>
+      <div class="cp-sub" id="cp-sub">—</div>
+    </div>
+    <div class="cp-close" onclick="cpClose()">✕</div>
+  </div>
+  <div class="cp-quick">
+    <button class="qb" onclick="toast('📞 Dialing…')"><span class="qb-ico">📞</span>Call</button>
+    <button class="qb" onclick="toast('✉️ Email opened')"><span class="qb-ico">✉️</span>Email</button>
+    <button class="qb" onclick="toast('💬 WhatsApp')"><span class="qb-ico">💬</span>WhatsApp</button>
+    <button class="qb" id="qb-note" onclick="cpTab('notes',null)"><span class="qb-ico">📝</span>Note</button>
+    <button class="qb" id="qb-log" onclick="openLogModal()"><span class="qb-ico">📋</span>Log</button>
+    <button class="qb" id="qb-remind"><span class="qb-ico">⏰</span>Remind</button>
+    <button class="qb" id="qb-event"><span class="qb-ico">📅</span>Event</button>
+  </div>
+  <div class="cp-tabs">
+    <div class="ctab on" onclick="cpTab('overview',this)">Overview</div>
+    <div class="ctab" onclick="cpTab('notes',this)">Notes</div>
+    <div class="ctab" onclick="cpTab('logs',this)">Logs</div>
+    <div class="ctab" onclick="cpTab('activity',this)">Activity</div>
+    <div class="ctab" onclick="cpTab('files',this)">Files</div>
+    <div class="ctab" onclick="cpTab('reminders',this)">Reminders</div>
+    <div class="ctab" onclick="cpTab('events',this)">Events</div>
+    <div class="ctab" onclick="cpTab('deals',this)">Deals</div>
+  </div>
+  <div class="cp-body">
+    <div class="tp on" id="tp-overview">
+      <div class="props-grid" id="cp-props"></div>
+      <div class="sec-div">Quick Actions</div>
+      <div class="quick-links">
+        <button class="ql" onclick="toast('📋 Contact duplicated')">Duplicate</button>
+        <button class="ql" onclick="toast('📤 vCard exported')">Export vCard</button>
+        <button class="ql" onclick="toast('⭐ Contact starred')">Star</button>
+        <button class="ql danger" onclick="toast('🗑 Contact archived')">Archive</button>
+      </div>
+    </div>
+
+```
+<div class="tp" id="tp-notes">
+  <div class="note-wrap">
+    <textarea class="note-ta" id="note-ta" placeholder="Write a note… (Ctrl+Enter to save)"></textarea>
+    <div class="note-footer-bar">
+      <span class="note-hint">Ctrl+Enter to save quickly</span>
+      <button class="save-note-btn" onclick="addNote()">＋ Save Note</button>
+    </div>
+  </div>
+  <div id="cp-notes"></div>
+</div>
+
+<div class="tp" id="tp-logs">
+  <button class="log-add" onclick="openLogModal()">＋ Log Activity (Call, Email, Meeting…)</button>
+  <div class="log-filters">
+    <button class="lf on" onclick="fLogs('all',this)">All</button>
+    <button class="lf" onclick="fLogs('call',this)">📞 Calls</button>
+    <button class="lf" onclick="fLogs('email',this)">✉️ Emails</button>
+    <button class="lf" onclick="fLogs('meeting',this)">🤝 Meetings</button>
+    <button class="lf" onclick="fLogs('note',this)">📝 Notes</button>
+  </div>
+  <div class="tl" id="cp-logs"></div>
+</div>
+
+<div class="tp" id="tp-activity">
+  <div class="tl" id="cp-activity"></div>
+</div>
+
+<div class="tp" id="tp-files">
+  <button class="upload-btn" onclick="toast('📎 File chooser opening…')">📎 Upload File or Document</button>
+  <div id="cp-files"></div>
+</div>
+
+<div class="tp" id="tp-reminders">
+  <button class="panel-add" id="cp-add-rem">⏰ Add Reminder for this Contact</button>
+  <div id="cp-rems"></div>
+</div>
+
+<div class="tp" id="tp-events">
+  <button class="panel-add" id="cp-add-ev">📅 Schedule Event with this Contact</button>
+  <div id="cp-evs"></div>
+</div>
+
+<div class="tp" id="tp-deals">
+  <div id="cp-deals"></div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- ══════════ MODALS ══════════ -->
+
+<!-- ADD CONTACT -->
+
+<div class="mo" id="mo-contact" onclick="moOvClose(event,'mo-contact')">
+  <div class="mo-box md">
+    <div class="mo-hd">
+      <div><div class="mo-title">Add Contact</div><div class="mo-sub">Fill in the details below</div></div>
+      <div class="mo-x" onclick="closeMo('mo-contact')">✕</div>
+    </div>
+    <div class="mo-body">
+      <div class="f2">
+        <div class="f"><label class="fl">First Name *</label><input class="fi" id="n-fn" placeholder="Maria"></div>
+        <div class="f"><label class="fl">Last Name *</label><input class="fi" id="n-ln" placeholder="Andreou"></div>
+      </div>
+      <div class="f"><label class="fl">Phone *</label><input class="fi" id="n-ph" placeholder="+357 99 000 000"></div>
+      <div class="f"><label class="fl">Email <span class="fl-opt">optional</span></label><input class="fi" id="n-em" placeholder="maria@example.com" type="email"></div>
+      <div class="f2">
+        <div class="f"><label class="fl">Type</label>
+          <select class="fs" id="n-type">
+            <option value="buyer">Buyer</option><option value="seller">Seller</option>
+            <option value="investor">Investor</option><option value="tenant">Tenant</option>
+          </select></div>
+        <div class="f"><label class="fl">Lead Score</label>
+          <select class="fs" id="n-score">
+            <option value="1">⭐ Cold</option><option value="2">⭐⭐ Warm</option>
+            <option value="3" selected>⭐⭐⭐ Interested</option><option value="4">⭐⭐⭐⭐ Hot</option>
+            <option value="5">⭐⭐⭐⭐⭐ Very Hot</option>
+          </select></div>
+      </div>
+      <div class="f2">
+        <div class="f"><label class="fl">Budget / Price</label><input class="fi" id="n-budget" placeholder="€350,000"></div>
+        <div class="f"><label class="fl">Location</label><input class="fi" id="n-loc" placeholder="Limassol"></div>
+      </div>
+      <div class="f"><label class="fl">Source <span class="fl-opt">optional</span></label>
+        <select class="fs" id="n-src">
+          <option>Referral</option><option>Online Listing</option><option>Social Media</option>
+          <option>Walk-in</option><option>Cold Call</option><option>Expo / Event</option><option>Other</option>
+        </select></div>
+      <div class="f"><label class="fl">Initial Note <span class="fl-opt">optional</span></label>
+        <textarea class="fta" id="n-note" placeholder="Requirements, preferences, first impressions…"></textarea></div>
+      <div class="mo-foot">
+        <button class="mo-cancel" onclick="closeMo('mo-contact')">Cancel</button>
+        <button class="mo-save" onclick="saveContact()">Save Contact</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD EVENT -->
+
+<div class="mo" id="mo-event" onclick="moOvClose(event,'mo-event')">
+  <div class="mo-box lg">
+    <div class="mo-hd">
+      <div><div class="mo-title">New Event</div><div class="mo-sub">Schedule a viewing, meeting, signing or call</div></div>
+      <div class="mo-x" onclick="closeMo('mo-event')">✕</div>
+    </div>
+    <div class="mo-body">
+      <div class="f"><label class="fl">Title *</label><input class="fi" id="ev-title" placeholder="Property Viewing — Marina Tower Unit 4B"></div>
+      <div class="f"><label class="fl">Type</label>
+        <select class="fs" id="ev-type">
+          <option>Property Viewing</option><option>Client Meeting</option><option>Follow-up Call</option>
+          <option>Contract Signing</option><option>Open House</option><option>Property Inspection</option>
+          <option>Offer Presentation</option><option>Notary Appointment</option><option>Bank Appointment</option><option>Other</option>
+        </select></div>
+      <div class="f2">
+        <div class="f"><label class="fl">Date *</label><input class="fi" type="date" id="ev-date"></div>
+        <div class="f"><label class="fl">Time</label><input class="fi" type="time" id="ev-time" value="10:00"></div>
+      </div>
+      <div class="f2">
+        <div class="f"><label class="fl">Duration <span class="fl-opt">optional</span></label>
+          <select class="fs" id="ev-dur">
+            <option value="">— None —</option><option>15 min</option><option>30 min</option><option>45 min</option>
+            <option>1 hour</option><option>1.5 hours</option><option>2 hours</option><option>3 hours</option><option>All day</option>
+          </select></div>
+        <div class="f"><label class="fl">Reminder <span class="fl-opt">optional</span></label>
+          <select class="fs" id="ev-remind">
+            <option value="">None</option><option>15 min before</option><option>30 min before</option>
+            <option>1 hour before</option><option>1 day before</option><option>2 days before</option>
+          </select></div>
+      </div>
+      <div class="f-sec">📍 Location <span>(optional)</span></div>
+      <div class="f"><label class="fl">Address / Property</label><input class="fi" id="ev-loc" placeholder="Marina Tower, Limassol Marina"></div>
+      <div class="f"><label class="fl">Maps Link <span class="fl-opt">optional</span></label><input class="fi" id="ev-maps" placeholder="https://maps.google.com/…"></div>
+      <div class="f-sec">👥 People <span>(optional)</span></div>
+      <div class="f"><label class="fl">Primary Contact</label>
+        <select class="fs" id="ev-contact"><option value="">— None —</option></select></div>
+      <div class="f"><label class="fl">Other Attendees <span class="fl-opt">optional</span></label>
+        <input class="fi" id="ev-attendees" placeholder="Names or emails, comma separated"></div>
+      <div class="f-sec">🎨 Colour Label <span>(optional)</span></div>
+      <div class="f">
+        <div class="color-row" id="ev-colors">
+          <div class="cp-dot on" style="background:var(--gold)" data-c="var(--gold)" onclick="pickColor(this)">✓</div>
+          <div class="cp-dot" style="background:var(--emerald)" data-c="var(--emerald)" onclick="pickColor(this)"></div>
+          <div class="cp-dot" style="background:var(--sapphire)" data-c="var(--sapphire)" onclick="pickColor(this)"></div>
+          <div class="cp-dot" style="background:var(--amber)" data-c="var(--amber)" onclick="pickColor(this)"></div>
+          <div class="cp-dot" style="background:var(--rose)" data-c="var(--rose)" onclick="pickColor(this)"></div>
+          <div class="cp-dot" style="background:var(--violet)" data-c="var(--violet)" onclick="pickColor(this)"></div>
+          <div class="cp-dot" style="background:var(--cyan)" data-c="var(--cyan)" onclick="pickColor(this)"></div>
+        </div>
+      </div>
+      <div class="f-sec">📝 Notes <span>(optional)</span></div>
+      <div class="f"><textarea class="fta" id="ev-notes" placeholder="Preparation, instructions, context…"></textarea></div>
+      <div class="f"><label class="fl">Private Note <span class="fl-opt">internal only</span></label>
+        <input class="fi" id="ev-private" placeholder="Internal note not shared with client…"></div>
+      <div class="mo-foot">
+        <button class="mo-cancel" onclick="closeMo('mo-event')">Cancel</button>
+        <button class="mo-save" onclick="saveEvent()">Create Event</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD REMINDER -->
+
+<div class="mo" id="mo-reminder" onclick="moOvClose(event,'mo-reminder')">
+  <div class="mo-box md">
+    <div class="mo-hd">
+      <div><div class="mo-title">Add Task</div><div class="mo-sub">Set a reminder or follow-up</div></div>
+      <div class="mo-x" onclick="closeMo('mo-reminder')">✕</div>
+    </div>
+    <div class="mo-body">
+      <div class="f"><label class="fl">Task *</label><input class="fi" id="r-title" placeholder="Follow up with Maria about pricing…"></div>
+      <div class="f2">
+        <div class="f"><label class="fl">Due Date</label><input class="fi" type="date" id="r-date"></div>
+        <div class="f"><label class="fl">Priority</label>
+          <select class="fs" id="r-prio">
+            <option value="h">🔴 High</option><option value="m" selected>🟡 Medium</option><option value="l">🟢 Low</option>
+          </select></div>
+      </div>
+      <div class="f"><label class="fl">Contact <span class="fl-opt">optional</span></label>
+        <select class="fs" id="r-contact"><option value="">— None —</option></select></div>
+      <div class="f"><label class="fl">Notes <span class="fl-opt">optional</span></label>
+        <input class="fi" id="r-notes" placeholder="Additional context…"></div>
+      <div class="mo-foot">
+        <button class="mo-cancel" onclick="closeMo('mo-reminder')">Cancel</button>
+        <button class="mo-save" onclick="saveReminder()">Save Task</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD LOG -->
+
+<div class="mo" id="mo-log" onclick="moOvClose(event,'mo-log')">
+  <div class="mo-box md">
+    <div class="mo-hd">
+      <div><div class="mo-title">Log Activity</div><div class="mo-sub">Record a call, email, meeting or note</div></div>
+      <div class="mo-x" onclick="closeMo('mo-log')">✕</div>
+    </div>
+    <div class="mo-body">
+      <div class="f"><label class="fl">Activity Type *</label>
+        <select class="fs" id="log-type">
+          <option value="call">📞 Phone Call</option>
+          <option value="email">✉️ Email</option>
+          <option value="meeting">🤝 Meeting / Viewing</option>
+          <option value="note">📝 Note</option>
+        </select></div>
+      <div class="f"><label class="fl">Summary *</label>
+        <input class="fi" id="log-title" placeholder="Called Maria to discuss Unit 4B pricing…"></div>
+      <div class="f2">
+        <div class="f"><label class="fl">Date</label><input class="fi" type="date" id="log-date"></div>
+        <div class="f"><label class="fl">Time</label><input class="fi" type="time" id="log-time" value="09:00"></div>
+      </div>
+      <div class="f"><label class="fl">Details <span class="fl-opt">optional</span></label>
+        <textarea class="fta" id="log-body" placeholder="What was discussed, outcomes, next steps…"></textarea></div>
+      <div class="f"><label class="fl">Outcome <span class="fl-opt">optional</span></label>
+        <select class="fs" id="log-outcome">
+          <option value="">— Select —</option>
+          <option>✅ Positive — moving forward</option>
+          <option>🔄 Follow-up needed</option>
+          <option>⏳ Waiting on client</option>
+          <option>❌ Not interested</option>
+          <option>📅 Meeting scheduled</option>
+        </select></div>
+      <div class="mo-foot">
+        <button class="mo-cancel" onclick="closeMo('mo-log')">Cancel</button>
+        <button class="mo-save" onclick="saveLog()">Save Log</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI WIDGET -->
+
+<div id="ai-fab" onclick="aiToggle()" title="AI Assistant">🤖</div>
+<div id="ai-win">
+  <div class="ai-hd">
+    <div class="ai-online"></div>
+    <div class="ai-title">Propel AI</div>
+    <div class="ai-x" onclick="aiToggle()">✕</div>
+  </div>
+  <div class="ai-msgs" id="ai-msgs">
+    <div class="ai-msg bot">Hi Haris! Ask me anything — lead insights, follow-up drafts, deal summaries, and more.</div>
+  </div>
+  <div class="ai-inp-row">
+    <input class="ai-inp" id="ai-inp" placeholder="Ask anything…" onkeydown="if(event.key==='Enter')aiSend()">
+    <button class="ai-send" onclick="aiSend()">↑</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ════════════════════════════════════════════════
+// PROPEL CRM v4 — FULL JAVASCRIPT
+// ════════════════════════════════════════════════
+
+/* ── THEME ── */
+let theme = 'dark';
+function setTheme(t) {
+  theme = t;
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('theme-btn').textContent = t === 'dark' ? '☀️' : '🌙';
+  document.getElementById('th-dark').classList.toggle('on', t === 'dark');
+  document.getElementById('th-light').classList.toggle('on', t === 'light');
+}
+function toggleTheme() { setTheme(theme === 'dark' ? 'light' : 'dark'); }
+
+/* ── DATA ── */
+const PAL  = ['#c9a55a','#4278c8','#3d9e72','#c88038','#7858c8','#c25555','#2d9eb0'];
+const PALBG= ['rgba(201,165,90,.12)','rgba(66,120,200,.12)','rgba(61,158,114,.12)','rgba(200,128,56,.12)','rgba(120,88,200,.12)','rgba(194,85,85,.12)','rgba(45,158,176,.12)'];
+
+let contacts = [
+  {id:1,fn:'Maria',ln:'Andreou',email:'maria@example.com',phone:'+357 99 111 222',type:'buyer',budget:'€350,000',score:5,loc:'Limassol',src:'Referral',
+   notes:[{text:'Met at Limassol Expo. Loves sea views. Needs 3BR with gym access.',ts:'Mar 21, 9:00 AM'},{text:'Pre-approved for €380K. Timeline flexible — ideally by June.',ts:'Mar 18, 3:00 PM'}],
+   logs:[{type:'call',ico:'📞',title:'Called Maria — Unit 4B discussion',ts:'Today, 9:15 AM',body:'Discussed Marina Tower Unit 4B. She loves the sea view. Wants a second visit.',outcome:'🔄 Follow-up needed'},
+         {type:'email',ico:'✉️',title:'Sent pricing comparison',ts:'Yesterday, 3:30 PM',body:'Sent updated pricing for comparable Limassol units.',outcome:''},
+         {type:'meeting',ico:'🤝',title:'Property Viewing — Marina Tower',ts:'Mar 18, 11:00 AM',body:'Toured Units 4B and 6A. Clearly prefers 4B — better layout.',outcome:'✅ Positive — moving forward'}],
+   files:['Contract Draft.pdf','ID Copy.jpg','Pre-approval Letter.pdf']},
+  {id:2,fn:'Nikos',ln:'Papadopoulos',email:'nikos@example.com',phone:'+357 99 333 444',type:'seller',budget:'€620,000',score:4,loc:'Nicosia',src:'Online',
+   notes:[{text:'3BR apartment in Nicosia city center. Ready to sell by May 2026.',ts:'Mar 19, 10:00 AM'}],
+   logs:[{type:'call',ico:'📞',title:'Initial call — listing discussion',ts:'Mar 19, 10:00 AM',body:'Agreed on €620K starting price. Wants professional photos first.',outcome:'📅 Meeting scheduled'}],
+   files:['Listing Agreement.pdf','Title Deed.pdf']},
+  {id:3,fn:'Elena',ln:'Stavrou',email:'elena@example.com',phone:'+357 99 555 666',type:'investor',budget:'€1.2M',score:5,loc:'Paphos',src:'Referral',
+   notes:[{text:'Looking for 3+ units in coastal areas. Cash buyer, fast close possible.',ts:'Mar 20, 2:00 PM'},{text:'Primary interest in Paphos Marina and Limassol seafront areas.',ts:'Mar 15, 11:00 AM'}],
+   logs:[{type:'meeting',ico:'🤝',title:'Portfolio review meeting',ts:'Mar 20, 2:00 PM',body:'Reviewed 3 properties. Shortlisted 2 in Paphos. Needs full financials.',outcome:'✅ Positive — moving forward'},
+         {type:'email',ico:'✉️',title:'NDA and documents sent',ts:'Mar 15, 9:00 AM',body:'Sent NDA and investment overview. Signed and returned same day.',outcome:''}],
+   files:['NDA.pdf','Investment Portfolio.pdf','Company Registration.pdf']},
+  {id:4,fn:'James',ln:'Wilson',email:'james@example.com',phone:'+44 7700 900 123',type:'buyer',budget:'€280,000',score:3,loc:'Larnaca',src:'Social',
+   notes:[{text:'UK expat. Holiday home within 1hr of airport. Prefers beach proximity.',ts:'Mar 17, 4:00 PM'}],
+   logs:[{type:'email',ico:'✉️',title:'Responded to Instagram inquiry',ts:'Mar 17, 4:00 PM',body:'Sent Larnaca area guide and 3 shortlisted properties.',outcome:'🔄 Follow-up needed'}],
+   files:[]},
+  {id:5,fn:'Sofia',ln:'Georgiou',email:'sofia@example.com',phone:'+357 99 777 888',type:'tenant',budget:'€1,500/mo',score:4,loc:'Limassol',src:'Walk-in',
+   notes:[{text:'Furnished 2BR, min 1-year lease. Prefers Neapolis or Agios Athanasios.',ts:'Mar 16, 5:30 PM'}],
+   logs:[{type:'meeting',ico:'🏠',title:'Office walk-in visit',ts:'Mar 16, 5:30 PM',body:'Reviewed listings together. Shortlisted 3 apartments.',outcome:'📅 Meeting scheduled'},
+         {type:'call',ico:'📞',title:'Follow-up call',ts:'Mar 18, 11:00 AM',body:'Confirmed interest in Neapolis listing. Waiting for viewing slot.',outcome:'⏳ Waiting on client'}],
+   files:['Passport Copy.pdf','Employment Letter.pdf']},
+  {id:6,fn:'Andreas',ln:'Christou',email:'andreas@example.com',phone:'+357 99 999 000',type:'seller',budget:'€890,000',score:5,loc:'Limassol',src:'Referral',
+   notes:[{text:'Luxury 4BR villa in Limassol Hills. Pool, panoramic sea view. Urgent sale.',ts:'Mar 21, 8:00 AM'}],
+   logs:[{type:'call',ico:'📞',title:'First contact — referral from Nikos',ts:'Mar 21, 8:00 AM',body:'Wants to list immediately. Very motivated seller.',outcome:'✅ Positive — moving forward'},
+         {type:'meeting',ico:'🏠',title:'Property walkthrough',ts:'Mar 21, 10:30 AM',body:'Exceptional condition. Photos scheduled. Listed at €890K.',outcome:'✅ Positive — moving forward'}],
+   files:['Property Docs.pdf','Floor Plan.pdf','Photos.zip','Valuation Report.pdf']},
+];
+
+let eventsData = [
+  {id:1,title:'Property Viewing — Marina Tower',date:'2026-03-21',time:'10:00',type:'Property Viewing',contact:'Maria Andreou',cid:1,loc:'Marina Tower, Limassol',color:'var(--gold)',dur:'1 hour',notes:'Bring floor plans.',reminder:'30 min before'},
+  {id:2,title:'Contract Signing',date:'2026-03-21',time:'14:00',type:'Contract Signing',contact:'Andreas Christou',cid:6,loc:'Notary Office, Limassol',color:'var(--emerald)',dur:'1.5 hours',notes:'Bring all title deed copies.',reminder:'1 hour before'},
+  {id:3,title:'Investment Review Meeting',date:'2026-03-22',time:'11:30',type:'Client Meeting',contact:'Elena Stavrou',cid:3,loc:'Paphos Branch Office',color:'var(--sapphire)',dur:'1 hour',notes:'Prepare financial summaries.',reminder:'1 day before'},
+  {id:4,title:'Follow-up Call — Larnaca Decision',date:'2026-03-23',time:'09:00',type:'Follow-up Call',contact:'James Wilson',cid:4,loc:'',color:'var(--amber)',dur:'30 min',notes:'Check if he decided.',reminder:''},
+  {id:5,title:'Open House — Nicosia Apt',date:'2026-03-25',time:'16:00',type:'Open House',contact:'—',cid:null,loc:'Nicosia Center Apt',color:'var(--violet)',dur:'2 hours',notes:'Print brochures.',reminder:'1 day before'},
+];
+
+let reminders = [
+  {id:1,title:'Send updated listing to Maria',due:'2026-03-21',prio:'h',done:false,contact:'Maria Andreou',cid:1,notes:'Include Unit 4B photos'},
+  {id:2,title:'Follow up with Nikos on price drop',due:'2026-03-20',prio:'h',done:false,contact:'Nikos Papadopoulos',cid:2,notes:''},
+  {id:3,title:'Prepare contract draft — Andreas villa',due:'2026-03-22',prio:'m',done:false,contact:'Andreas Christou',cid:6,notes:''},
+  {id:4,title:'Schedule Larnaca viewing for James',due:'2026-03-23',prio:'m',done:false,contact:'James Wilson',cid:4,notes:''},
+  {id:5,title:'Send welcome packet to Sofia',due:'2026-03-24',prio:'l',done:false,contact:'Sofia Georgiou',cid:5,notes:''},
+  {id:6,title:'Call Elena re: investment docs',due:'2026-03-19',prio:'h',done:false,contact:'Elena Stavrou',cid:3,notes:'Ask about financing preferences'},
+  {id:7,title:'Review comparable sales report',due:'2026-03-25',prio:'l',done:true,contact:'',cid:null,notes:''},
+];
+
+const STAGES = [
+  {id:'lead',    label:'New Leads',  ico:'🔍', col:'var(--sapphire)'},
+  {id:'qualified',label:'Qualified', ico:'✅', col:'var(--gold)'},
+  {id:'viewing', label:'Viewing',    ico:'🏠', col:'var(--amber)'},
+  {id:'offer',   label:'Offer Made', ico:'🤝', col:'var(--emerald)'},
+  {id:'closed',  label:'Closed',     ico:'🏆', col:'var(--violet)'},
+];
+
+let deals = [
+  {id:'d1', name:'Maria Andreou',      addr:'Marina Tower, Limassol',     price:'€350K',  stage:'viewing',   prog:60,  cid:1},
+  {id:'d2', name:'Elena Stavrou',       addr:'Coastal Complex, Paphos',    price:'€1.2M',  stage:'offer',     prog:82,  cid:3},
+  {id:'d3', name:'James Wilson',        addr:'Sea Breeze Apts, Larnaca',   price:'€280K',  stage:'qualified', prog:38,  cid:4},
+  {id:'d4', name:'Andreas Christou',   addr:'Hilltop Villa, Limassol',    price:'€890K',  stage:'offer',     prog:88,  cid:6},
+  {id:'d5', name:'New Buyer Lead',      addr:'Nicosia Center',             price:'€450K',  stage:'lead',      prog:12,  cid:0},
+  {id:'d6', name:'Sofia Georgiou',      addr:'Furnished 2BR, Limassol',    price:'€1.5K/mo',stage:'viewing',  prog:55,  cid:5},
+  {id:'d7', name:'Nikos Papadopoulos', addr:'City Apt, Nicosia',          price:'€620K',  stage:'qualified', prog:30,  cid:2},
+  {id:'d8', name:'Investment Portfolio',addr:'Kato Paphos',               price:'€2.1M',  stage:'lead',      prog:18,  cid:0},
+  {id:'d9', name:'Luxury Penthouse',   addr:'Limassol Marina',            price:'€1.8M',  stage:'closed',    prog:100, cid:0},
+  {id:'d10',name:'Beach Villa',        addr:'Protaras',                   price:'€720K',  stage:'closed',    prog:100, cid:0},
+  {id:'d11',name:'Investor Lead',      addr:'Larnaca District',           price:'€550K',  stage:'lead',      prog:8,   cid:0},
+  {id:'d12',name:'Commercial Unit',    addr:'Nicosia CBD',                price:'€340K',  stage:'closed',    prog:100, cid:0},
+];
+
+const INTEG = {
+  msg: [{n:'WhatsApp',ico:'💬',on:true},{n:'Viber',ico:'💜',on:true},{n:'iMessage/SMS',ico:'📱',on:true},{n:'Messenger',ico:'💙',on:false},{n:'Telegram',ico:'✈️',on:false},{n:'Email (SMTP)',ico:'✉️',on:true}],
+  prod:[{n:'Google Calendar',ico:'📅',on:true},{n:'Google Drive',ico:'📁',on:false},{n:'DocuSign',ico:'✍️',on:false},{n:'Zapier',ico:'⚡',on:false},{n:'Stripe',ico:'💳',on:false},{n:'Slack',ico:'💼',on:false}],
+};
+const CLOSED = [
+  {p:'Limassol Marina Penthouse',c:'Elena V.',v:'€1.8M',k:'€54,000',s:'Closed'},
+  {p:'Nicosia City Center Apt',c:'Nikos M.',v:'€420K',k:'€12,600',s:'Closed'},
+  {p:'Paphos Beach Villa',c:'James W.',v:'€720K',k:'€21,600',s:'In Progress'},
+  {p:'Larnaca Studio Complex',c:'Sofia G.',v:'€310K',k:'€9,300',s:'Closed'},
+];
+
+let activeCid = null;
+let selColor = 'var(--gold)';
+let calY = 2026, calM = 2;
+let dCalY = 2026, dCalM = 2;
+let dragging = null;
+
+/* ── HELPERS ── */
+function ci(id) { return Math.abs(id - 1) % 7; }
+function pal(id) { return PAL[ci(id)]; }
+function palBg(id) { return PALBG[ci(id)]; }
+function today() { return '2026-03-21'; }
+function fmtDate(d) {
+  if (!d) return '';
+  const [y,m,day] = d.split('-');
+  return `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m-1]} ${+day}, ${y}`;
+}
+function nowTs() { return 'Just now'; }
+
+/* ── NAVIGATION ── */
+function go(id, el) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
+  document.getElementById('v-' + id).classList.add('on');
+  document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('on'));
+  if (el) el.classList.add('on');
+  else document.querySelectorAll('.nav-link').forEach(n => {
+    if ((n.getAttribute('onclick') || '').includes("'"+id+"'")) n.classList.add('on');
+  });
+  sbClose();
+  const renders = { calendar: renderCal, reminders: renderRems, pipeline: renderPipeline, analytics: renderAnalytics, contacts: renderContacts, integrations: renderIntegrations };
+  if (renders[id]) renders[id]();
+}
+
+/* ── SIDEBAR ── */
+function sbToggle() {
+  const sb = document.getElementById('sidebar');
+  const ov = document.getElementById('sb-ov');
+  sb.classList.toggle('on');
+  ov.style.display = sb.classList.contains('on') ? 'block' : 'none';
+}
+function sbClose() {
+  document.getElementById('sidebar').classList.remove('on');
+  document.getElementById('sb-ov').style.display = 'none';
+}
+
+/* ── INIT ── */
+function init() {
+  renderDash();
+  renderContacts();
+  renderPipeline();
+  renderCal();
+  renderRems();
+  renderAnalytics();
+  renderIntegrations();
+  populateSelects();
+  checkResponsive();
+  window.addEventListener('resize', checkResponsive);
+  document.getElementById('note-ta').addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); addNote(); }
+  });
+}
+function checkResponsive() {
+  document.querySelector('.menu-btn').style.display = window.innerWidth <= 980 ? 'flex' : 'none';
+}
+
+/* ══════════════════════════════════════════════
+   DASHBOARD
+══════════════════════════════════════════════ */
+function renderDash() {
+  /* Hot leads */
+  const hot = contacts.filter(c => c.score >= 4).slice(0,5);
+  document.getElementById('d-hot').innerHTML = hot.map(c => `
+    <div class="lead-row" onclick="openContact(${c.id})">
+      <div class="lead-ava" style="background:${palBg(c.id)};border-color:${pal(c.id)};color:${pal(c.id)}">${c.fn[0]}</div>
+      <div style="flex:1;min-width:0">
+        <div class="lead-name">${c.fn} ${c.ln}</div>
+        <div class="lead-sub">${c.budget} · ${c.loc}</div>
+      </div>
+      <span class="type-tag t-${c.type}">${c.type}</span>
+    </div>`).join('');
+
+  /* Today events */
+  const todayEvs = eventsData.filter(e => e.date === today());
+  document.getElementById('d-evs').innerHTML = todayEvs.length
+    ? todayEvs.map(e => `
+      <div class="ev-row" onclick="go('calendar',null)">
+        <div class="ev-stripe" style="background:${e.color}"></div>
+        <div class="ev-time">${e.time}</div>
+        <div>
+          <div class="ev-name">${e.title}</div>
+          <div class="ev-meta">${e.contact}${e.loc?' · '+e.loc:''}</div>
+        </div>
+      </div>`).join('')
+    : '<div class="empty"><div class="empty-ico">📅</div><div class="empty-txt">No events today</div></div>';
+
+  /* Tasks */
+  const pend = reminders.filter(r => !r.done).slice(0,5);
+  document.getElementById('d-tasks').innerHTML = pend.length
+    ? pend.map(r => `
+      <div class="task-row">
+        <div class="t-cb${r.done?' done':''}" onclick="toggleRem(${r.id})">${r.done?'✓':''}</div>
+        <div style="flex:1;min-width:0">
+          <div class="t-text${r.done?' done':''}">${r.title}</div>
+          <div class="t-due${r.due<today()&&!r.done?' late':''}">${r.due<today()&&!r.done?'⚠ Overdue · ':''}${fmtDate(r.due)}</div>
+        </div>
+        <span class="prio p${r.prio}">${r.prio==='h'?'High':r.prio==='m'?'Med':'Low'}</span>
+      </div>`).join('')
+    : '<div class="empty"><div class="empty-ico">✅</div><div class="empty-txt">All clear!</div></div>';
+
+  /* Chart */
+  const months = ['Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
+  const vals   = [2,3,1,4,2,3,2];
+  const mx = Math.max(...vals);
+  document.getElementById('d-chart').innerHTML = months.map((m,i) => `
+    <div class="bc">
+      <div class="bc-val">${vals[i]}</div>
+      <div class="bc-bar${i===6?' hi':''}" style="height:${Math.round(vals[i]/mx*90)+8}px"></div>
+      <div class="bc-lbl">${m}</div>
+    </div>`).join('');
+
+  renderDashCal();
+}
+
+/* Dashboard mini-calendar */
+function renderDashCal() {
+  const MN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('d-cal-lbl').textContent = `${MN[dCalM]} ${dCalY}`;
+  const first = new Date(dCalY, dCalM, 1).getDay();
+  const dim   = new Date(dCalY, dCalM+1, 0).getDate();
+  const prev  = new Date(dCalY, dCalM, 0).getDate();
+  const evDates = eventsData.map(e => e.date);
+  let h = '';
+  for (let i = first-1; i >= 0; i--) h += `<div class="mday other">${prev-i}</div>`;
+  for (let d = 1; d <= dim; d++) {
+    const ds = `${dCalY}-${String(dCalM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    h += `<div class="mday${dCalY===2026&&dCalM===2&&d===21?' today':''}${evDates.includes(ds)?' has':''}">${d}</div>`;
+  }
+  const total = first + dim;
+  for (let i = 1; i <= (total%7===0?0:7-total%7); i++) h += `<div class="mday other">${i}</div>`;
+  document.getElementById('d-cal-days').innerHTML = h;
+}
+function dCalNav(d) { dCalM+=d; if(dCalM>11){dCalM=0;dCalY++;} if(dCalM<0){dCalM=11;dCalY--;} renderDashCal(); }
+
+/* ══════════════════════════════════════════════
+   PIPELINE — DRAG & DROP
+══════════════════════════════════════════════ */
+function renderPipeline() {
+  const board = document.getElementById('pipeline');
+  board.innerHTML = STAGES.map(s => {
+    const sd = deals.filter(d => d.stage === s.id);
+    const total = sd.reduce((a,d) => a + parseFloat((d.price.replace(/[^0-9.]/g,'')||0)), 0);
+    return `<div class="pl-col" id="col-${s.id}" data-stage="${s.id}"
+      ondragover="dragOver(event,this)" ondrop="drop(event,this)"
+      ondragenter="dragEnter(this)" ondragleave="dragLeave(this)">
+      <div class="pl-col-hd">
+        <span class="pl-col-title" style="color:${s.col}">${s.ico} ${s.label}</span>
+        <span class="pl-col-count">${sd.length}</span>
+      </div>
+      <div class="tl-text" style="font-size:10px;margin-bottom:10px;padding:4px 6px;background:transparent;border:none;border-radius:0;color:var(--txt3)">${sd.length} deal${sd.length!==1?'s':''}${sd.length?'':''}</div>
+      ${sd.map(d => dealHTML(d, s)).join('')}
+      <div class="pl-add" onclick="openMo('mo-contact')">＋ Add deal</div>
+    </div>`;
+  }).join('');
+  /* attach drag events */
+  board.querySelectorAll('.deal-card').forEach(card => {
+    card.addEventListener('dragstart', e => {
+      dragging = card.dataset.id;
+      card.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    card.addEventListener('dragend', () => {
+      card.classList.remove('dragging');
+      document.querySelectorAll('.pl-col').forEach(c => c.classList.remove('drag-over'));
+      dragging = null;
+    });
+  });
+}
+
+function dealHTML(d, s) {
+  const cidx = d.cid ? ci(d.cid) : 0;
+  return `<div class="deal-card" data-id="${d.id}" draggable="true"
+    onclick="${d.cid?`openContact(${d.cid})`:`toast('Deal: ${d.name}')`}">
+    <div class="deal-name">${d.name}</div>
+    <div class="deal-addr">${d.addr}</div>
+    <div class="deal-foot">
+      <div class="deal-price">${d.price}</div>
+      <div class="deal-mini-ava" style="background:${PALBG[cidx]};border-color:${PAL[cidx]};color:${PAL[cidx]}">${d.name[0]}</div>
+    </div>
+    <div class="deal-prog"><div class="deal-prog-bar" style="width:${d.prog}%;background:${s.col}"></div></div>
+  </div>`;
+}
+
+function dragOver(e, col) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+}
+function dragEnter(col) {
+  document.querySelectorAll('.pl-col').forEach(c => c.classList.remove('drag-over'));
+  col.classList.add('drag-over');
+}
+function dragLeave(col) {
+  /* only remove if truly leaving the column */
+  setTimeout(() => {
+    if (!col.matches(':hover')) col.classList.remove('drag-over');
+  }, 60);
+}
+function drop(e, col) {
+  e.preventDefault();
+  col.classList.remove('drag-over');
+  if (!dragging) return;
+  const newStage = col.dataset.stage;
+  const deal = deals.find(d => d.id === dragging);
+  if (!deal || deal.stage === newStage) return;
+  const oldStage = deal.stage;
+  deal.stage = newStage;
+  /* update progress based on stage */
+  const progs = { lead:10, qualified:30, viewing:60, offer:80, closed:100 };
+  deal.prog = progs[newStage] || deal.prog;
+  renderPipeline();
+  toast(`✅ "${deal.name}" moved to ${STAGES.find(s=>s.id===newStage)?.label}`);
+}
+
+/* ══════════════════════════════════════════════
+   CONTACTS
+══════════════════════════════════════════════ */
+function renderContacts(filter='all') {
+  const list = filter==='all' ? contacts : contacts.filter(c => c.type===filter);
+  document.getElementById('contacts-sub').textContent = `${list.length} contact${list.length!==1?'s':''}${filter!=='all'?' · '+filter:''}`;
+  document.getElementById('contacts-grid').innerHTML = list.length
+    ? list.map(c => `
+      <div class="cc" onclick="openContact(${c.id})">
+        <span class="cc-type-badge t-${c.type}">${c.type}</span>
+        <div class="cc-ava-row">
+          <div class="cc-ava" style="background:${palBg(c.id)};border-color:${pal(c.id)};color:${pal(c.id)}">${c.fn[0]}</div>
+          <div>
+            <div class="cc-name">${c.fn} ${c.ln}</div>
+            <div class="cc-loc">${c.loc} · ${c.src}</div>
+          </div>
+        </div>
+        <div class="cc-details">
+          <div class="cc-detail">📞 <span>${c.phone}</span></div>
+          <div class="cc-detail">💰 <span>${c.budget}</span></div>
+          <div class="cc-detail">✉️ <span>${c.email||'—'}</span></div>
+          <div class="cc-detail">📎 <span>${c.files.length} file${c.files.length!==1?'s':''}</span></div>
+        </div>
+        <div class="cc-btns">
+          <button class="cc-btn" onclick="event.stopPropagation();toast('📞 Calling ${c.fn}…')">📞 Call</button>
+          <button class="cc-btn" onclick="event.stopPropagation();toast('✉️ Email opened')">✉️ Email</button>
+          <button class="cc-btn" onclick="event.stopPropagation();toast('💬 WhatsApp opened')">💬 Chat</button>
+        </div>
+        <div class="cc-score">
+          ${[1,2,3,4,5].map(n=>`<div class="s-dot${n<=c.score?' on':''}"></div>`).join('')}
+          <span class="s-lbl">Score ${c.score}/5</span>
+        </div>
+      </div>`).join('')
+    : '<div class="empty"><div class="empty-ico">◉</div><div class="empty-txt">No contacts</div></div>';
+}
+function fContacts(t, el) {
+  document.querySelectorAll('#v-contacts .chip').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  renderContacts(t);
+}
+
+/* ══════════════════════════════════════════════
+   CONTACT PANEL — ALL 8 TABS
+══════════════════════════════════════════════ */
+function openContact(id) {
+  const c = contacts.find(x => x.id === id);
+  if (!c) return;
+  activeCid = id;
+
+  /* Header */
+  const ava = document.getElementById('cp-ava');
+  ava.textContent = c.fn[0];
+  ava.style.cssText = `background:${palBg(id)};border-color:${pal(id)};color:${pal(id)}`;
+  document.getElementById('cp-name').textContent = `${c.fn} ${c.ln}`;
+  document.getElementById('cp-sub').innerHTML = `<span style="color:${pal(id)};font-weight:600;text-transform:capitalize">${c.type}</span> · ${c.loc} · ${c.src}`;
+
+  /* Quick buttons */
+  document.getElementById('qb-remind').onclick = () => openForContact('mo-reminder');
+  document.getElementById('qb-event').onclick  = () => openForContact('mo-event');
+  document.getElementById('cp-add-rem').onclick = () => openForContact('mo-reminder');
+  document.getElementById('cp-add-ev').onclick  = () => openForContact('mo-event');
+
+  /* Overview */
+  document.getElementById('cp-props').innerHTML = `
+    <div class="prop"><div class="prop-l">Phone</div><div class="prop-v">${c.phone}</div></div>
+    <div class="prop"><div class="prop-l">Email</div><div class="prop-v" style="font-size:12px;word-break:break-all">${c.email||'—'}</div></div>
+    <div class="prop"><div class="prop-l">Budget</div><div class="prop-v gold">${c.budget}</div></div>
+    <div class="prop"><div class="prop-l">Location</div><div class="prop-v">${c.loc}</div></div>
+    <div class="prop"><div class="prop-l">Lead Source</div><div class="prop-v">${c.src}</div></div>
+    <div class="prop"><div class="prop-l">Lead Score</div><div class="prop-v">${'⭐'.repeat(c.score)}</div></div>
+    <div class="prop"><div class="prop-l">Notes</div><div class="prop-v">${c.notes.length} saved</div></div>
+    <div class="prop"><div class="prop-l">Files</div><div class="prop-v">${c.files.length} attached</div></div>`;
+
+  renderPanelNotes(c);
+  renderPanelLogs(c,'all');
+  renderPanelActivity(c);
+  renderPanelFiles(c);
+  renderPanelRems(c);
+  renderPanelEvs(c);
+  renderPanelDeals(c);
+
+  cpTab('overview', document.querySelector('.ctab'));
+  document.getElementById('cpanel').classList.add('on');
+  document.getElementById('panel-bg').classList.add('on');
+}
+
+function cpClose() {
+  document.getElementById('cpanel').classList.remove('on');
+  document.getElementById('panel-bg').classList.remove('on');
+  activeCid = null;
+}
+
+function cpTab(id, el) {
+  document.querySelectorAll('.ctab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.tp').forEach(p => p.classList.remove('on'));
+  if (el) el.classList.add('on');
+  else document.querySelectorAll('.ctab').forEach(t => { if((t.getAttribute('onclick')||'').includes("'"+id+"'")) t.classList.add('on'); });
+  document.getElementById('tp-'+id).classList.add('on');
+}
+
+/* NOTES */
+function renderPanelNotes(c) {
+  document.getElementById('cp-notes').innerHTML = c.notes.length
+    ? c.notes.map((n,i) => `
+      <div class="note-item">
+        <div class="note-text">${n.text}</div>
+        <div class="note-meta">
+          <span class="note-ts">${n.ts}</span>
+          <span class="note-del" onclick="delNote(${c.id},${i})">Delete</span>
+        </div>
+      </div>`).join('')
+    : '<div class="empty"><div class="empty-ico">📝</div><div class="empty-txt">No notes yet</div></div>';
+}
+function addNote() {
+  const ta = document.getElementById('note-ta');
+  const text = ta.value.trim();
+  if (!text) { toast('⚠️ Write something first'); return; }
+  const c = contacts.find(x => x.id === activeCid);
+  if (!c) return;
+  c.notes.unshift({ text, ts: nowTs() });
+  ta.value = '';
+  renderPanelNotes(c);
+  renderPanelActivity(c);
+  toast('📝 Note saved');
+}
+function delNote(cid, idx) {
+  const c = contacts.find(x => x.id === cid);
+  c.notes.splice(idx,1);
+  renderPanelNotes(c);
+  renderPanelActivity(c);
+  toast('🗑 Note deleted');
+}
+
+/* LOGS */
+function renderPanelLogs(c, filter) {
+  const list = filter==='all' ? c.logs : c.logs.filter(l => l.type===filter);
+  document.getElementById('cp-logs').innerHTML = list.length
+    ? list.map(l => `
+      <div class="tl-row">
+        <div class="tl-dot">${l.ico}</div>
+        <div class="tl-body">
+          <div class="tl-title">${l.title}</div>
+          <div class="tl-ts">${l.ts}</div>
+          <div class="tl-text">${l.body}${l.outcome?`<div style="margin-top:5px;font-size:11px;color:var(--txt3)">Outcome: ${l.outcome}</div>`:''}</div>
+        </div>
+      </div>`).join('')
+    : '<div class="empty"><div class="empty-ico">📋</div><div class="empty-txt">No logs in this category</div></div>';
+}
+function fLogs(f, el) {
+  document.querySelectorAll('.lf').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  const c = contacts.find(x => x.id === activeCid);
+  if (c) renderPanelLogs(c, f);
+}
+function openLogModal() {
+  document.getElementById('log-date').value = '2026-03-21';
+  openMo('mo-log');
+}
+function saveLog() {
+  const title = document.getElementById('log-title').value.trim();
+  if (!title) { toast('⚠️ Summary required'); return; }
+  const c = contacts.find(x => x.id === activeCid);
+  if (!c) return;
+  const typeMap = { call:'📞', email:'✉️', meeting:'🤝', note:'📝' };
+  const type = document.getElementById('log-type').value;
+  c.logs.unshift({
+    type, ico: typeMap[type]||'📋',
+    title,
+    ts: `${fmtDate(document.getElementById('log-date').value)}, ${document.getElementById('log-time').value}`,
+    body: document.getElementById('log-body').value || title,
+    outcome: document.getElementById('log-outcome').value,
+  });
+  closeMo('mo-log');
+  ['log-title','log-body'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('log-outcome').value = '';
+  renderPanelLogs(c,'all');
+  renderPanelActivity(c);
+  document.querySelectorAll('.lf').forEach((b,i) => b.classList.toggle('on', i===0));
+  toast('✅ Activity logged!');
+}
+
+/* ACTIVITY */
+function renderPanelActivity(c) {
+  const items = [
+    ...c.logs.map(l => ({ ico:l.ico, title:l.title, ts:l.ts, body:l.body })),
+    ...c.notes.map(n => ({ ico:'📝', title:'Note added', ts:n.ts, body:n.text })),
+  ];
+  document.getElementById('cp-activity').innerHTML = items.length
+    ? items.map(a => `
+      <div class="tl-row">
+        <div class="tl-dot">${a.ico}</div>
+        <div class="tl-body">
+          <div class="tl-title">${a.title}</div>
+          <div class="tl-ts">${a.ts}</div>
+          <div class="tl-text">${a.body}</div>
+        </div>
+      </div>`).join('')
+    : '<div class="empty"><div class="empty-ico">📜</div><div class="empty-txt">No activity yet</div></div>';
+}
+
+/* FILES */
+function renderPanelFiles(c) {
+  document.getElementById('cp-files').innerHTML = c.files.length
+    ? c.files.map(f => `
+      <div class="file-row" onclick="toast('📥 Downloading ${f}…')">
+        <div class="file-ico">${f.endsWith('.pdf')?'📄':f.endsWith('.jpg')||f.endsWith('.png')?'🖼️':f.endsWith('.zip')?'📦':'📋'}</div>
+        <div>
+          <div class="file-name">${f}</div>
+          <div class="file-size">Click to download</div>
+        </div>
+        <div class="file-dl">↓</div>
+      </div>`).join('')
+    : '<div class="empty"><div class="empty-ico">📁</div><div class="empty-txt">No files attached</div></div>';
+}
+
+/* REMINDERS for contact */
+function renderPanelRems(c) {
+  const list = reminders.filter(r => r.cid === c.id);
+  document.getElementById('cp-rems').innerHTML = list.length
+    ? list.map(r => `
+      <div class="rem-card">
+        <div class="rem-cb${r.done?' done':''}" onclick="toggleRem(${r.id})">${r.done?'✓':''}</div>
+        <div style="flex:1">
+          <div class="rem-title${r.done?' done':''}">${r.title}</div>
+          <div class="rem-info${r.due<today()&&!r.done?' late':''}">${r.due<today()&&!r.done?'⚠ Overdue · ':''}${fmtDate(r.due)}${r.notes?' · '+r.notes:''}</div>
+        </div>
+        <span class="prio p${r.prio}">${r.prio==='h'?'High':r.prio==='m'?'Med':'Low'}</span>
+      </div>`).join('')
+    : '<div class="empty"><div class="empty-ico">⏰</div><div class="empty-txt">No reminders for this contact</div></div>';
+}
+
+/* EVENTS for contact */
+function renderPanelEvs(c) {
+  const list = eventsData.filter(e => e.cid === c.id);
+  document.getElementById('cp-evs').innerHTML = list.length
+    ? list.map(e => `
+      <div class="ev-card">
+        <div class="ev-card-stripe" style="background:${e.color}"></div>
+        <div class="ev-card-body">
+          <div class="ev-card-title">${e.title}</div>
+          <div class="ev-card-meta">${fmtDate(e.date)} · ${e.time}${e.dur?' · '+e.dur:''}</div>
+          ${e.loc?`<div class="ev-card-meta">📍 ${e.loc}</div>`:''}
+          ${e.notes?`<div class="ev-card-meta">${e.notes}</div>`:''}
+          <span class="ev-card-type" style="background:${e.color}18;color:${e.color}">${e.type}</span>
+        </div>
+      </div>`).join('')
+    : '<div class="empty"><div class="empty-ico">📅</div><div class="empty-txt">No events scheduled</div></div>';
+}
+
+/* DEALS for contact */
+function renderPanelDeals(c) {
+  const list = deals.filter(d => d.cid === c.id);
+  document.getElementById('cp-deals').innerHTML = list.length
+    ? list.map(d => {
+        const s = STAGES.find(st => st.id === d.stage);
+        return `<div class="pdeal">
+          <div class="pdeal-top"><div class="pdeal-name">${d.name}</div><div class="pdeal-price">${d.price}</div></div>
+          <div class="pdeal-addr">📍 ${d.addr}</div>
+          <div style="display:flex;align-items:center;gap:7px;margin-bottom:7px">
+            <span style="font-size:9px;font-weight:700;text-transform:uppercase;padding:2px 7px;border-radius:5px;background:${s?.col}18;color:${s?.col}">${s?.ico} ${s?.label}</span>
+            <span style="font-size:11px;color:var(--txt3)">${d.prog}% complete</span>
+          </div>
+          <div class="pdeal-pb"><div class="pdeal-pb-fill" style="width:${d.prog}%;background:${s?.col}"></div></div>
+        </div>`;
+      }).join('')
+    : '<div class="empty"><div class="empty-ico">◈</div><div class="empty-txt">No active deals</div></div>';
+}
+
+/* ══════════════════════════════════════════════
+   CALENDAR
+══════════════════════════════════════════════ */
+function renderCal() {
+  const MN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('cal-lbl').textContent = `${MN[calM]} ${calY}`;
+  const first = new Date(calY,calM,1).getDay();
+  const dim   = new Date(calY,calM+1,0).getDate();
+  const prev  = new Date(calY,calM,0).getDate();
+  const evDates = eventsData.map(e => e.date);
+  let h = '';
+  for (let i=first-1; i>=0; i--) h += `<div class="cday other">${prev-i}</div>`;
+  for (let d=1; d<=dim; d++) {
+    const ds = `${calY}-${String(calM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    h += `<div class="cday${calY===2026&&calM===2&&d===21?' today':''}${evDates.includes(ds)?' has':''}" onclick="calDay('${ds}',this)">${d}</div>`;
+  }
+  const total = first+dim;
+  for (let i=1; i<=(total%7===0?0:7-total%7); i++) h += `<div class="cday other">${i}</div>`;
+  document.getElementById('cal-grid').innerHTML = h;
+  renderEvSidebar();
+}
+function calDay(ds, el) {
+  document.querySelectorAll('.cday.sel').forEach(d => d.classList.remove('sel'));
+  el.classList.add('sel');
+  renderEvSidebar(ds);
+}
+function renderEvSidebar(dateFilter=null) {
+  const evs = dateFilter ? eventsData.filter(e=>e.date===dateFilter) : [...eventsData].sort((a,b)=>a.date.localeCompare(b.date));
+  document.getElementById('ev-sidebar').innerHTML = evs.length
+    ? evs.map(e => `
+      <div class="ev-card">
+        <div class="ev-card-stripe" style="background:${e.color}"></div>
+        <div class="ev-card-body">
+          <div class="ev-card-title">${e.title}</div>
+          <div class="ev-card-meta">${fmtDate(e.date)} · ${e.time}${e.dur?' · '+e.dur:''}</div>
+          <div class="ev-card-meta">${e.contact}</div>
+          ${e.loc?`<div class="ev-card-meta">📍 ${e.loc}</div>`:''}
+          ${e.notes?`<div class="ev-card-meta" style="color:var(--txt3)">${e.notes}</div>`:''}
+          <span class="ev-card-type" style="background:${e.color}18;color:${e.color}">${e.type}</span>
+        </div>
+      </div>`).join('')
+    : '<div class="empty"><div class="empty-ico">📅</div><div class="empty-txt">No events</div></div>';
+}
+function calNav(d) { calM+=d; if(calM>11){calM=0;calY++;} if(calM<0){calM=11;calY--;} renderCal(); }
+
+/* ══════════════════════════════════════════════
+   REMINDERS PAGE
+══════════════════════════════════════════════ */
+function renderRems(filter='all') {
+  let list = [...reminders];
+  if (filter==='overdue') list = reminders.filter(r=>!r.done&&r.due<today());
+  if (filter==='today')   list = reminders.filter(r=>r.due===today());
+  if (filter==='high')    list = reminders.filter(r=>r.prio==='h'&&!r.done);
+  document.getElementById('rems-list').innerHTML = list.length
+    ? list.map(r => `
+      <div class="rem-card">
+        <div class="rem-cb${r.done?' done':''}" onclick="toggleRem(${r.id})">${r.done?'✓':''}</div>
+        <div style="flex:1">
+          <div class="rem-title${r.done?' done':''}">${r.title}</div>
+          <div class="rem-info${r.due<today()&&!r.done?' late':''}">${r.due<today()&&!r.done?'⚠ Overdue · ':''}${fmtDate(r.due)}${r.contact?' · '+r.contact:''}</div>
+          ${r.notes?`<div class="rem-info">${r.notes}</div>`:''}
+        </div>
+        <span class="prio p${r.prio}">${r.prio==='h'?'High':r.prio==='m'?'Med':'Low'}</span>
+      </div>`).join('')
+    : '<div class="empty"><div class="empty-ico">✅</div><div class="empty-txt">All clear!</div></div>';
+}
+function fRems(f, el) {
+  document.querySelectorAll('#v-reminders .chip').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  renderRems(f);
+}
+function toggleRem(id) {
+  const r = reminders.find(x=>x.id===id);
+  if (!r) return;
+  r.done = !r.done;
+  renderRems();
+  renderDash();
+  if (activeCid) { const c = contacts.find(x=>x.id===activeCid); if(c) renderPanelRems(c); }
+  toast(r.done?'✅ Task done!':'↩️ Marked pending');
+}
+
+/* ══════════════════════════════════════════════
+   ANALYTICS
+══════════════════════════════════════════════ */
+function renderAnalytics() {
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const vals   = [1,2,1,0,1,2,1,2,2,3,1,2];
+  const mx = Math.max(...vals);
+  document.getElementById('ana-chart').innerHTML = months.map((m,i) => `
+    <div class="bc">
+      <div class="bc-val">${vals[i]}</div>
+      <div class="bc-bar${vals[i]>0?' hi':''}" style="height:${Math.round(vals[i]/mx*130)+4}px;${vals[i]===0?'opacity:.15':''}"></div>
+      <div class="bc-lbl">${m}</div>
+    </div>`).join('');
+  document.getElementById('ana-rows').innerHTML = CLOSED.map(d => `
+    <tr>
+      <td style="font-weight:500">${d.p}</td>
+      <td style="color:var(--txt2)">${d.c}</td>
+      <td style="text-align:right;font-family:'Cormorant Garamond',serif;color:var(--gold2)">${d.v}</td>
+      <td style="text-align:right;font-family:'Cormorant Garamond',serif;color:var(--emerald)">${d.k}</td>
+      <td><span style="font-size:9.5px;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:5px;background:${d.s==='Closed'?'var(--emerald-a)':'var(--amber-a)'};color:${d.s==='Closed'?'var(--emerald)':'var(--amber)'}">${d.s}</span></td>
+    </tr>`).join('');
+}
+
+/* ══════════════════════════════════════════════
+   INTEGRATIONS
+══════════════════════════════════════════════ */
+function renderIntegrations() {
+  ['int-msg','int-prod'].forEach((elId, ai) => {
+    const arr = ai===0 ? INTEG.msg : INTEG.prod;
+    document.getElementById(elId).innerHTML = arr.map((item,i) => `
+      <div class="int-card${item.on?' on':''}">
+        <div class="int-ico">${item.ico}</div>
+        <div class="int-name">${item.n}</div>
+        <div class="int-status${item.on?' on':''}">${item.on?'● Connected':'○ Not connected'}</div>
+        <button class="int-btn${item.on?' on':''}" onclick="toggleInt(${ai},${i})">${item.on?'✓ Connected':'Connect'}</button>
+      </div>`).join('');
+  });
+}
+function toggleInt(ai, i) {
+  const arr = ai===0 ? INTEG.msg : INTEG.prod;
+  arr[i].on = !arr[i].on;
+  renderIntegrations();
+  toast(arr[i].on?`✅ ${arr[i].n} connected`:`🔌 ${arr[i].n} disconnected`);
+}
+
+/* ══════════════════════════════════════════════
+   MODALS
+══════════════════════════════════════════════ */
+function populateSelects() {
+  const opts = `<option value="">— None —</option>` + contacts.map(c=>`<option value="${c.id}">${c.fn} ${c.ln}</option>`).join('');
+  ['ev-contact','r-contact'].forEach(id => { const el=document.getElementById(id); if(el) el.innerHTML=opts; });
+}
+function openMo(id) { populateSelects(); document.getElementById(id).classList.add('on'); }
+function closeMo(id) { document.getElementById(id).classList.remove('on'); }
+function moOvClose(e, id) { if(e.target===document.getElementById(id)) closeMo(id); }
+
+function openForContact(moId) {
+  populateSelects();
+  if (activeCid) {
+    const sel = document.getElementById(moId==='mo-reminder'?'r-contact':'ev-contact');
+    if (sel) for (let o of sel.options) if (o.value==activeCid) { o.selected=true; break; }
+  }
+  openMo(moId);
+}
+
+function pickColor(el) {
+  document.querySelectorAll('.cp-dot').forEach(d=>{d.classList.remove('on');d.textContent='';});
+  el.classList.add('on'); el.textContent='✓';
+  selColor = el.dataset.c;
+}
+
+function saveContact() {
+  const fn=document.getElementById('n-fn').value.trim();
+  const ln=document.getElementById('n-ln').value.trim();
+  if (!fn||!ln) { toast('⚠️ First and last name required'); return; }
+  const note=document.getElementById('n-note').value.trim();
+  contacts.push({
+    id:contacts.length+1, fn, ln,
+    phone:document.getElementById('n-ph').value,
+    email:document.getElementById('n-em').value,
+    type:document.getElementById('n-type').value,
+    score:+document.getElementById('n-score').value,
+    budget:document.getElementById('n-budget').value||'—',
+    loc:document.getElementById('n-loc').value||'Cyprus',
+    src:document.getElementById('n-src').value,
+    notes:note?[{text:note,ts:nowTs()}]:[],
+    logs:[], files:[],
+  });
+  closeMo('mo-contact');
+  ['n-fn','n-ln','n-ph','n-em','n-budget','n-loc','n-note'].forEach(id=>document.getElementById(id).value='');
+  renderContacts(); renderDash(); populateSelects();
+  toast('✅ Contact added!');
+}
+
+function saveEvent() {
+  const title=document.getElementById('ev-title').value.trim();
+  const date=document.getElementById('ev-date').value;
+  if (!title) { toast('⚠️ Title required'); return; }
+  if (!date)  { toast('⚠️ Date required'); return; }
+  const cid=document.getElementById('ev-contact').value;
+  const contact=cid?contacts.find(c=>c.id==cid):null;
+  eventsData.push({
+    id:eventsData.length+1, title, date,
+    time:document.getElementById('ev-time').value||'09:00',
+    type:document.getElementById('ev-type').value,
+    dur:document.getElementById('ev-dur').value,
+    reminder:document.getElementById('ev-remind').value,
+    contact:contact?`${contact.fn} ${contact.ln}`:'—',
+    cid:contact?contact.id:null,
+    loc:document.getElementById('ev-loc').value,
+    notes:document.getElementById('ev-notes').value,
+    color:selColor,
+  });
+  closeMo('mo-event');
+  ['ev-title','ev-loc','ev-maps','ev-attendees','ev-notes','ev-private'].forEach(id=>document.getElementById(id).value='');
+  renderCal(); renderDash(); renderDashCal();
+  if (activeCid) { const c=contacts.find(x=>x.id===activeCid); if(c) renderPanelEvs(c); }
+  toast('📅 Event created!');
+}
+
+function saveReminder() {
+  const title=document.getElementById('r-title').value.trim();
+  if (!title) { toast('⚠️ Task description required'); return; }
+  const cid=document.getElementById('r-contact').value;
+  const contact=cid?contacts.find(c=>c.id==cid):null;
+  reminders.push({
+    id:reminders.length+1, title,
+    due:document.getElementById('r-date').value||today(),
+    prio:document.getElementById('r-prio').value,
+    done:false,
+    contact:contact?`${contact.fn} ${contact.ln}`:'',
+    cid:contact?contact.id:null,
+    notes:document.getElementById('r-notes').value,
+  });
+  closeMo('mo-reminder');
+  ['r-title','r-date','r-notes'].forEach(id=>document.getElementById(id).value='');
+  renderRems(); renderDash();
+  if (activeCid) { const c=contacts.find(x=>x.id===activeCid); if(c) renderPanelRems(c); }
+  toast('⏰ Task saved!');
+}
+
+/* ══════════════════════════════════════════════
+   SEARCH
+══════════════════════════════════════════════ */
+function doSearch(val) {
+  if (!val.trim()) { renderContacts(); return; }
+  const q=val.toLowerCase();
+  const res=contacts.filter(c=>`${c.fn} ${c.ln} ${c.email} ${c.phone} ${c.loc} ${c.budget} ${c.type}`.toLowerCase().includes(q));
+  go('contacts',null);
+  document.getElementById('contacts-sub').textContent=`${res.length} results for "${val}"`;
+  document.getElementById('contacts-grid').innerHTML=res.map(c=>`
+    <div class="cc" onclick="openContact(${c.id})">
+      <span class="cc-type-badge t-${c.type}">${c.type}</span>
+      <div class="cc-ava-row">
+        <div class="cc-ava" style="background:${palBg(c.id)};border-color:${pal(c.id)};color:${pal(c.id)}">${c.fn[0]}</div>
+        <div><div class="cc-name">${c.fn} ${c.ln}</div><div class="cc-loc">${c.loc} · ${c.budget}</div></div>
+      </div>
+      <div class="cc-score">${[1,2,3,4,5].map(n=>`<div class="s-dot${n<=c.score?' on':''}"></div>`).join('')}<span class="s-lbl">Score ${c.score}/5</span></div>
+    </div>`).join('')||'<div class="empty"><div class="empty-ico">🔍</div><div class="empty-txt">No results</div></div>';
+}
+
+/* ══════════════════════════════════════════════
+   AI
+══════════════════════════════════════════════ */
+function aiToggle() { document.getElementById('ai-win').classList.toggle('on'); }
+async function aiSend() {
+  const inp=document.getElementById('ai-inp');
+  const msg=inp.value.trim(); if(!msg) return;
+  const box=document.getElementById('ai-msgs');
+  box.innerHTML+=`<div class="ai-msg usr">${msg}</div>`;
+  inp.value=''; box.scrollTop=box.scrollHeight;
+  const el=document.createElement('div'); el.className='ai-msg bot'; el.textContent='…';
+  box.appendChild(el); box.scrollTop=box.scrollHeight;
+  try {
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514', max_tokens:400,
+        system:`You are PROPEL AI, a CRM assistant for real estate agent Haris Memic in Cyprus. Be concise and practical. Contacts: ${contacts.map(c=>`${c.fn} ${c.ln} (${c.type}, ${c.budget}, ${c.loc}, score ${c.score}/5)`).join('; ')}. Today: March 21 2026.`,
+        messages:[{role:'user',content:msg}],
+      }),
+    });
+    const d=await r.json(); el.textContent=d.content?.[0]?.text||'Happy to help!';
+  } catch { el.textContent='Try: "Who are my hottest leads?" or "Draft a follow-up for Maria."'; }
+  box.scrollTop=box.scrollHeight;
+}
+
+/* ══════════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════════ */
+let _tt;
+function toast(msg) {
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('on');
+  clearTimeout(_tt); _tt=setTimeout(()=>el.classList.remove('on'),2800);
+}
+
+/* ══════════════════════════════════════════════
+   BOOT
+══════════════════════════════════════════════ */
+init();
+
+</script>
+
+</body>
+</html>
